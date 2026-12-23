@@ -1,0 +1,11 @@
+requests>=2.31
+pandas>=2.1
+pyarrow>=14
+duckdb>=1.0
+pytest>=8.0
+# Modelling (in this venv): dbt-duckdb (dbt-core 1.12.8, Stage 4 verified)
+# Orchestration and Spark live in their own virtualenvs so their pinned
+# dependencies never fight this one; see scripts/setup_stage4_env.sh:
+#   .venv-airflow  apache-airflow==2.10.5 (official constraints file)
+#   .venv-spark    pyspark==3.5.6 (also needs Java 17, see spark/README.md)
+openpyxl>=3.1

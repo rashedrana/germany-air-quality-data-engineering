@@ -1,0 +1,577 @@
+{
+ "01_annual_mean_rank_per_land.sql": {
+  "rows": 3865,
+  "sample": [
+   [
+    2016,
+    "Baden-W\u00fcrttemberg",
+    "Stuttgart Am Neckartor",
+    "traffic",
+    37.3,
+    353,
+    1
+   ],
+   [
+    2016,
+    "Baden-W\u00fcrttemberg",
+    "Reutlingen Lederstra\u00dfe-Ost",
+    "traffic",
+    27.5,
+    354,
+    2
+   ],
+   [
+    2016,
+    "Baden-W\u00fcrttemberg",
+    "Markgr\u00f6ningen Grabenstra\u00dfe",
+    "traffic",
+    25.9,
+    351,
+    3
+   ]
+  ]
+ },
+ "02_pm10_exceedance_days_by_land.sql": {
+  "rows": 170,
+  "sample": [
+   [
+    2017,
+    "North Rhine-Westphalia",
+    67,
+    531,
+    2.33
+   ],
+   [
+    2018,
+    "North Rhine-Westphalia",
+    66,
+    515,
+    2.24
+   ],
+   [
+    2017,
+    "Baden-W\u00fcrttemberg",
+    44,
+    498,
+    3.23
+   ]
+  ]
+ },
+ "03_monthly_trend_moving_average.sql": {
+  "rows": 120,
+  "sample": [
+   [
+    2016,
+    1,
+    21.25,
+    null,
+    21.25
+   ],
+   [
+    2016,
+    2,
+    16.13,
+    -5.12,
+    18.69
+   ],
+   [
+    2016,
+    3,
+    20.8,
+    4.67,
+    19.39
+   ]
+  ]
+ },
+ "04_top10_worst_stations.sql": {
+  "rows": 100,
+  "sample": [
+   [
+    2016,
+    "Stuttgart Am Neckartor",
+    "Stuttgart",
+    "Baden-W\u00fcrttemberg",
+    "traffic",
+    37.3,
+    60,
+    1
+   ],
+   [
+    2016,
+    "Berlin Karl-Marx-Stra\u00dfe",
+    "Berlin",
+    "Berlin",
+    "traffic",
+    29.3,
+    17,
+    2
+   ],
+   [
+    2016,
+    "Reutlingen Lederstra\u00dfe-Ost",
+    "Reutlingen",
+    "Baden-W\u00fcrttemberg",
+    "traffic",
+    27.5,
+    21,
+    3
+   ]
+  ]
+ },
+ "05_traffic_vs_background.sql": {
+  "rows": 30,
+  "sample": [
+   [
+    2016,
+    "traffic",
+    128,
+    21.6,
+    873
+   ],
+   [
+    2016,
+    "industry",
+    30,
+    19.4,
+    139
+   ],
+   [
+    2016,
+    "background",
+    224,
+    15.5,
+    459
+   ]
+  ]
+ },
+ "06_no2_annual_limit_breaches.sql": {
+  "rows": 204,
+  "sample": [
+   [
+    2016,
+    "Baden-W\u00fcrttemberg",
+    "Stuttgart Am Neckartor",
+    "traffic",
+    81.9,
+    true
+   ],
+   [
+    2016,
+    "Bavaria",
+    "M\u00fcnchen/Landshuter Allee",
+    "traffic",
+    79.8,
+    true
+   ],
+   [
+    2017,
+    "Bavaria",
+    "M\u00fcnchen/Landshuter Allee",
+    "traffic",
+    78.2,
+    true
+   ]
+  ]
+ },
+ "07_ozone_summer_peaks.sql": {
+  "rows": 30,
+  "sample": [
+   [
+    2016,
+    "rural",
+    84,
+    87.2,
+    192.0
+   ],
+   [
+    2016,
+    "suburban",
+    81,
+    85.3,
+    194.0
+   ],
+   [
+    2016,
+    "urban",
+    104,
+    80.9,
+    192.0
+   ]
+  ]
+ },
+ "08_station_data_completeness.sql": {
+  "rows": 454,
+  "sample": [
+   [
+    "Ludwigsburg Schlossstra\u00dfe",
+    "Baden-W\u00fcrttemberg",
+    "traffic",
+    1,
+    3652,
+    0.0
+   ],
+   [
+    "Stuttgart Hauptst\u00e4tter Stra\u00dfe",
+    "Baden-W\u00fcrttemberg",
+    "traffic",
+    1,
+    3652,
+    0.0
+   ],
+   [
+    "D\u00fcsseldorf-Eller",
+    "North Rhine-Westphalia",
+    "background",
+    14,
+    3652,
+    0.4
+   ]
+  ]
+ },
+ "09_lockdown_2020_comparison.sql": {
+  "rows": 30,
+  "sample": [
+   [
+    2016,
+    "background",
+    15.8,
+    41583
+   ],
+   [
+    2016,
+    "industry",
+    19.4,
+    4557
+   ],
+   [
+    2016,
+    "traffic",
+    30.9,
+    22756
+   ]
+  ]
+ },
+ "10_yoy_change_per_station.sql": {
+  "rows": 3865,
+  "sample": [
+   [
+    "Aachen Wilhelmstra\u00dfe",
+    "North Rhine-Westphalia",
+    2016,
+    22.5,
+    null
+   ],
+   [
+    "Aachen Wilhelmstra\u00dfe",
+    "North Rhine-Westphalia",
+    2017,
+    20.9,
+    -1.6
+   ],
+   [
+    "Aachen Wilhelmstra\u00dfe",
+    "North Rhine-Westphalia",
+    2018,
+    20.5,
+    -0.4
+   ]
+  ]
+ },
+ "11_weekend_effect.sql": {
+  "rows": 20,
+  "sample": [
+   [
+    2016,
+    "weekday",
+    22.2,
+    31719
+   ],
+   [
+    2016,
+    "weekend",
+    20.0,
+    13031
+   ],
+   [
+    2017,
+    "weekday",
+    22.3,
+    30819
+   ]
+  ]
+ },
+ "12_seasonal_pattern.sql": {
+  "rows": 120,
+  "sample": [
+   [
+    2016,
+    "winter",
+    "traffic",
+    24.9,
+    175.0
+   ],
+   [
+    2016,
+    "winter",
+    "industry",
+    21.6,
+    112.0
+   ],
+   [
+    2016,
+    "winter",
+    "background",
+    17.3,
+    149.0
+   ]
+  ]
+ },
+ "13_stations_breaching_35_exceedance_days.sql": {
+  "rows": 2,
+  "sample": [
+   [
+    2016,
+    "Stuttgart Am Neckartor",
+    "Stuttgart",
+    "Baden-W\u00fcrttemberg",
+    "traffic",
+    60
+   ],
+   [
+    2017,
+    "Stuttgart Am Neckartor",
+    "Stuttgart",
+    "Baden-W\u00fcrttemberg",
+    "traffic",
+    43
+   ]
+  ]
+ },
+ "14_worst_pollution_days_national.sql": {
+  "rows": 20,
+  "sample": [
+   [
+    "2021-02-25 00:00:00",
+    67.4,
+    306,
+    1
+   ],
+   [
+    "2017-01-23 00:00:00",
+    63.8,
+    215,
+    2
+   ],
+   [
+    "2024-03-30 00:00:00",
+    60.4,
+    170,
+    3
+   ]
+  ]
+ },
+ "15_land_ranking_annual.sql": {
+  "rows": 170,
+  "sample": [
+   [
+    2016,
+    "Berlin",
+    23.0,
+    11,
+    1,
+    12.2
+   ],
+   [
+    2016,
+    "Brandenburg",
+    19.5,
+    25,
+    2,
+    8.7
+   ],
+   [
+    2016,
+    "North Rhine-Westphalia",
+    19.5,
+    62,
+    2,
+    8.7
+   ]
+  ]
+ },
+ "16_same_month_yoy.sql": {
+  "rows": 120,
+  "sample": [
+   [
+    2016,
+    1,
+    21.25,
+    null,
+    null
+   ],
+   [
+    2016,
+    2,
+    16.13,
+    null,
+    null
+   ],
+   [
+    2016,
+    3,
+    20.8,
+    null,
+    null
+   ]
+  ]
+ },
+ "17_first_vs_last_quarter.sql": {
+  "rows": 170,
+  "sample": [
+   [
+    "Bavaria",
+    2017,
+    27.3,
+    14.4,
+    -12.9
+   ],
+   [
+    "Saxony",
+    2017,
+    25.1,
+    12.8,
+    -12.3
+   ],
+   [
+    "Brandenburg",
+    2017,
+    27.1,
+    15.2,
+    -11.9
+   ]
+  ]
+ },
+ "18_component_coverage_by_year.sql": {
+  "rows": 40,
+  "sample": [
+   [
+    2016,
+    "NO2",
+    404,
+    141146,
+    "2016-01-02 00:00:00",
+    "2016-12-31 00:00:00"
+   ],
+   [
+    2016,
+    "PM10",
+    382,
+    133010,
+    "2016-01-02 00:00:00",
+    "2016-12-31 00:00:00"
+   ],
+   [
+    2016,
+    "PM2",
+    144,
+    49162,
+    "2016-01-02 00:00:00",
+    "2016-12-31 00:00:00"
+   ]
+  ]
+ },
+ "19_exceedance_hotspot_months.sql": {
+  "rows": 20,
+  "sample": [
+   [
+    "Baden-W\u00fcrttemberg",
+    2017,
+    1,
+    329,
+    35.3,
+    1
+   ],
+   [
+    "Bavaria",
+    2017,
+    1,
+    249,
+    37.4,
+    2
+   ],
+   [
+    "North Rhine-Westphalia",
+    2017,
+    2,
+    214,
+    28.7,
+    3
+   ]
+  ]
+ },
+ "20_completeness_by_land.sql": {
+  "rows": 17,
+  "sample": [
+   [
+    "Hamburg",
+    14,
+    34538,
+    51128,
+    67.6
+   ],
+   [
+    "North Rhine-Westphalia",
+    87,
+    224275,
+    317724,
+    70.6
+   ],
+   [
+    "Brandenburg",
+    31,
+    86689,
+    113212,
+    76.6
+   ]
+  ]
+ },
+ "21_traffic_background_correlation.sql": {
+  "rows": 1,
+  "sample": [
+   [
+    120,
+    0.97,
+    4.5
+   ]
+  ]
+ },
+ "22_percentiles_by_land.sql": {
+  "rows": 17,
+  "sample": [
+   [
+    "Berlin",
+    40807,
+    19.7,
+    17.0,
+    33.0,
+    271.0
+   ],
+   [
+    "North Rhine-Westphalia",
+    224275,
+    17.4,
+    15.0,
+    30.0,
+    186.0
+   ],
+   [
+    "Hamburg",
+    34538,
+    17.4,
+    15.0,
+    29.0,
+    135.0
+   ]
+  ]
+ }
+}

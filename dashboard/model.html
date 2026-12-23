@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Germany Air Quality: Data Model</title>
+<meta name="description" content="Gold star schema, table dictionary and data cleaning behind the Germany Air Quality dashboard by Rashed Rana. Data: Umweltbundesamt Luftdaten API v4.">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1c2733; --muted:#68727e; --border:#e3e7ec;
+  --accent:#1d4ed8; --accent2:#0e7490;
+  --shadow:0 6px 22px rgba(20,40,70,.08); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 46px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{font-size:25px;line-height:1.2}
+h1 .thin{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-top:4px;max-width:760px;line-height:1.5}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--card);padding:7px 12px;border-radius:999px;color:var(--ink);text-decoration:none}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.links a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.panel h3{font-size:13px;letter-spacing:1.1px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;line-height:1.45}
+.lead{font-size:14.5px;line-height:1.65;margin-bottom:14px}
+.lead b{color:var(--accent)}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.svgb{fill:#ffffff;stroke:#e3e7ec}
+.svgf{fill:#e8effc;stroke:#1d4ed8;stroke-width:1.5}
+.svgl{stroke:#1d4ed8;stroke-width:1.3;opacity:.55}
+.svgt{fill:#1c2733;font-weight:600}
+.svgs{fill:#68727e}
+.svgn{fill:#1d4ed8;font-weight:600}
+.caption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+.scrollx{overflow-x:auto}
+table.dict{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+.dict th{text-align:left;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border)}
+.dict td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55}
+.dict tr:last-child td{border-bottom:none}
+.dict td.t{font-weight:700;white-space:nowrap}
+.dict td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.7px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted);margin-left:8px;vertical-align:2px;text-transform:uppercase}
+.tag.fact{color:var(--accent);border-color:var(--accent)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.subbox{border:1px solid var(--border);border-radius:10px;padding:14px}
+.subbox h4{font-size:13.5px;margin-bottom:6px}
+.subbox p{font-size:13px;color:var(--muted);line-height:1.65}
+ul.clean{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7}
+ul.clean li{margin-bottom:7px}
+code{font-size:12.5px;background:#eef1f4;border-radius:4px;padding:1px 5px}
+.srcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px;line-height:1.5}
+.srcgrid .k{font-size:11px;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.srcgrid a{color:var(--accent)}
+footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px}
+footer a{color:var(--accent)}
+@media (max-width:980px){ .srcgrid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:860px){ .cols{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Germany Air Quality <span class="thin">Data Model</span></h1>
+      <div class="sub">How the Gold star schema is structured, what each table holds, and how the UBA pull was cleaned. Data: Umweltbundesamt Luftdaten API v4, official station measurements, 2016 to 2025.</div>
+    </div>
+    <nav class="links">
+      <a href="index.html">Dashboard</a>
+      <a href="model.html" class="on">Data Model</a>
+      <a href="pipeline.html">Pipeline</a>
+      <a href="https://github.com/rashedrana/germany-air-quality-data-engineering">GitHub repo</a>
+    <a href="https://luftdaten.umweltbundesamt.de">UBA Luftdaten</a>
+    </nav>
+  </header>
+
+  <p class="lead">Star schema &middot; <b>2 fact tables</b> &middot; <b>3 dimensions</b> &middot; <b>5,215,840 fact rows</b> built from a checkpointed pull of the UBA Luftdaten API: <b>3,966,298 daily means</b> plus <b>1,249,542 maximum 8 hour means</b>, <b>512 stations</b> reporting daily values and <b>524</b> in either scope, 2 January 2016 to 31 December 2025. Every count on this page was rechecked against the built warehouse. Missing measurements stay missing. They are never read as zero.</p>
+
+  <section class="panel">
+    <h3>Star schema</h3>
+    <svg viewBox="0 0 1000 420" role="img" aria-label="Star schema diagram: three dimensions above two fact tables">
+      <line class="svgl" x1="180" y1="82" x2="260" y2="300"/>
+      <line class="svgl" x1="500" y1="82" x2="260" y2="300"/>
+      <line class="svgl" x1="820" y1="82" x2="260" y2="300"/>
+      <line class="svgl" x1="180" y1="82" x2="740" y2="300"/>
+      <line class="svgl" x1="500" y1="82" x2="740" y2="300"/>
+      <line class="svgl" x1="820" y1="82" x2="740" y2="300"/>
+      <rect class="svgb" x="80" y="30" width="200" height="52" rx="9"/>
+      <text class="svgt" x="180" y="53" text-anchor="middle" font-size="12.5">dim_station</text>
+      <text class="svgs" x="180" y="71" text-anchor="middle" font-size="10.5">2,404 rows &middot; station_key PK</text>
+      <rect class="svgb" x="400" y="30" width="200" height="52" rx="9"/>
+      <text class="svgt" x="500" y="53" text-anchor="middle" font-size="12.5">dim_component</text>
+      <text class="svgs" x="500" y="71" text-anchor="middle" font-size="10.5">12 rows &middot; component_key PK</text>
+      <rect class="svgb" x="720" y="30" width="200" height="52" rx="9"/>
+      <text class="svgt" x="820" y="53" text-anchor="middle" font-size="12.5">dim_date</text>
+      <text class="svgs" x="820" y="71" text-anchor="middle" font-size="10.5">3,652 rows &middot; date_key PK</text>
+      <rect class="svgf" x="60" y="300" width="400" height="64" rx="9"/>
+      <text class="svgt" x="260" y="329" text-anchor="middle" font-size="12.5">fact_measurements</text>
+      <text class="svgs" x="260" y="347" text-anchor="middle" font-size="10.5">3,966,298 rows &middot; station &times; component &times; day, daily mean</text>
+      <rect class="svgf" x="540" y="300" width="400" height="64" rx="9"/>
+      <text class="svgt" x="740" y="329" text-anchor="middle" font-size="12.5">fact_measurements_8h</text>
+      <text class="svgs" x="740" y="347" text-anchor="middle" font-size="10.5">1,249,542 rows &middot; station &times; component &times; day, maximum 8 hour mean</text>
+      <text class="svgn" x="300" y="200" font-size="10">1 &#8594; *</text>
+      <text class="svgn" x="660" y="200" font-size="10">1 &#8594; *</text>
+    </svg>
+    <div class="caption">Both facts join to all three dimensions on <code>station_key</code>, <code>component_key</code> and <code>date_key</code>. Relationships run one way, from dimensions to facts. The two facts are split by scope on purpose: a daily mean and a maximum 8 hour mean are different regulatory products, so they never share a column without a scope label. The dashboard unions them only after tagging the scope, and every panel states which scope it shows.</div>
+  </section>
+
+  <section class="panel">
+    <h3>Table dictionary</h3>
+    <div class="scrollx">
+    <table class="dict">
+      <tr><th>Table</th><th>Rows</th><th>Grain and key columns</th><th>Notes</th></tr>
+      <tr><td class="t">fact_measurements<span class="tag fact">Fact</span></td><td class="n">3,966,298</td>
+        <td>One row per station, component and day. Keys: <code>date_key</code>, <code>station_key</code>, <code>component_key</code>. Measures: <code>value</code>, <code>quality_index</code>.</td>
+        <td>Daily means for PM10 (1,330,783 rows), PM2.5 (837,103), SO2 (377,015) and NO2 (1,421,397, derived from hourly). 512 stations.</td></tr>
+      <tr><td class="t">fact_measurements_8h<span class="tag fact">Fact</span></td><td class="n">1,249,542</td>
+        <td>Same grain and keys as the daily fact.</td>
+        <td>Maximum 8 hour means for O3 (949,145 rows) and CO (300,397), the regulatory daily product for both. 374 stations.</td></tr>
+      <tr><td class="t">dim_station<span class="tag">Dimension</span></td><td class="n">2,404</td>
+        <td><code>station_key</code> PK (the API station id), <code>station_code</code>, name, city, <code>land</code>, <code>station_type</code> (traffic, background, industry), <code>station_setting</code> (urban, suburban, rural), latitude, longitude, active period, <code>is_active</code>.</td>
+        <td>All historic stations, 1,177 still active. Land comes from the operating network, which is how UBA organises the stations. Berlin, Hamburg and Bremen are city states.</td></tr>
+      <tr><td class="t">dim_component<span class="tag">Dimension</span></td><td class="n">12</td>
+        <td><code>component_key</code> PK, <code>component_code</code>, symbol, unit, name.</td>
+        <td>Six core components are loaded into the facts. The dimension keeps all 12 API components, including benzene and the metals, so the model can grow without a rebuild.</td></tr>
+      <tr><td class="t">dim_date<span class="tag">Dimension</span></td><td class="n">3,652</td>
+        <td><code>date_key</code> PK in YYYYMMDD form, date, year, month, month name, day, quarter, weekday name, <code>is_weekend</code>, season.</td>
+        <td>Generated calendar, 2 January 2016 to 31 December 2025. The API daily scope has no 1 January row, so the calendar starts on 2 January and completeness is measured against the days in this table.</td></tr>
+    </table>
+    </div>
+    <div class="caption" style="text-align:left">Dashboard grain aggregates shipped for Power BI: <code>fact_station_annual</code> (15,250 rows), <code>fact_land_monthly</code> (24,824 rows) and <code>fact_daily_national</code> (21,197 rows), plus the three dimensions as CSV. The full facts stay in the DuckDB warehouse and its parquet export, because 5.2 million rows of CSV would be a worse artefact than the warehouse itself.</div>
+  </section>
+
+  <div class="cols">
+    <section class="panel">
+      <h3>Cleaning rules, Bronze to Gold</h3>
+      <ul class="clean">
+        <li><b>Bronze keeps everything.</b> Raw API responses are flattened to parquet in monthly chunks with a checkpoint manifest, so an interrupted pull resumes. It did, once, at chunk 71 of 120.</li>
+        <li><b>Nulls are dropped in Silver, and counted.</b> The API delivers null values for stations that reported no valid measurement. Silver drops them, the run records keep the counts.</li>
+        <li><b>Midday timestamps become dates.</b> Daily values arrive stamped at 11:00. Silver takes the calendar date as the measurement date.</li>
+        <li><b>NO2 daily means are derived, openly.</b> The API has no daily mean scope for NO2, O3 or CO. NO2 daily means are computed from 34,784,636 hourly rows in SQL. O3 and CO load as maximum 8 hour means instead, which is their regulatory product.</li>
+        <li><b>De-duplication in SQL.</b> Transforms use QUALIFY window logic so one station, component and day can never appear twice in Gold. 110 reconciliation checks between layers pass with 0 mismatches.</li>
+        <li><b>Rankings require coverage.</b> Station tables require at least 300 reported days in the year. Two Stuttgart traffic stations report a single PM10 day in the whole decade, and without the rule they top the 2025 ranking.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h3>Definitions the dashboard uses</h3>
+      <ul class="clean">
+        <li><b>Exceedance day:</b> a station day above the component reference value. PM10 above 50, O3 maximum 8 hour above 120, SO2 above 125, CO maximum 8 hour above 10 mg/m3. PM2.5 above 25 uses the WHO daily guideline as a reference line, not an EU limit. NO2 counts days above 40, the annual limit value, as a reference only.</li>
+        <li><b>Annual limit breach:</b> a station whose annual mean NO2 passes 40 ug/m3. 204 station years breach, none in 2024 or 2025.</li>
+        <li><b>35 day rule:</b> a station year with more than 35 PM10 exceedance days breaches the EU rule. Exactly two station years do, both Stuttgart Am Neckartor.</li>
+        <li><b>Completeness:</b> reported station days divided by reporting stations times days in the date dimension for that year.</li>
+        <li><b>Station type</b> is the UBA classification: traffic, background or industry. <b>Station setting</b> is urban, suburban or rural. Ozone is read by setting, traffic pollutants by type.</li>
+        <li><b>Units:</b> ug/m3 for every component except CO, which is mg/m3. The dashboard never mixes the two on one axis without labelling.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h3>Data source</h3>
+    <div class="srcgrid">
+      <div><div class="k">Provider</div>Umweltbundesamt (German Federal Environment Agency) with the measuring networks of the 16 Laender.</div>
+      <div><div class="k">Access</div>Luftdaten API v4 at <a href="https://luftdaten.umweltbundesamt.de">luftdaten.umweltbundesamt.de</a>. Free, no account, no API key. Monthly chunks per component and scope, checkpointed.</div>
+      <div><div class="k">Attribution</div>Source: Umweltbundesamt (German Federal Environment Agency), https://www.umweltbundesamt.de/daten/luft/luftdaten</div>
+      <div><div class="k">Freshness</div>Values for the current year are provisional. Audited final data appear each June. This build covers 2016 to 2025 as pulled in December 2026.</div>
+    </div>
+  </section>
+
+  <footer>
+    Built by Rashed Rana. See the <a href="index.html">dashboard</a> for the 20 questions and the <a href="pipeline.html">Pipeline page</a> for the medallion flow, the Airflow DAG and the dbt lineage. Source: Umweltbundesamt, https://www.umweltbundesamt.de/daten/luft/luftdaten
+  </footer>
+</div>
+</body>
+</html>

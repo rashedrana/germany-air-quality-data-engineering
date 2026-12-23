@@ -1,0 +1,4045 @@
+{
+ "layers": {
+  "silver.measurements": 3794443,
+  "silver.no2_daily_from_hourly": 1421397,
+  "gold.dim_station": 2404,
+  "gold.dim_component": 12,
+  "gold.dim_date": 3652,
+  "gold.fact_measurements": 3966298,
+  "gold.fact_measurements_8h": 1249542,
+  "gold.etl_watermark": 6
+ },
+ "reconciliation": [
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2016,
+   "bronze_rows": 135044,
+   "bronze_nulls": 2034,
+   "expected_silver": 133010,
+   "silver_rows": 133010,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2017,
+   "bronze_rows": 136071,
+   "bronze_nulls": 2731,
+   "expected_silver": 133340,
+   "silver_rows": 133340,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2018,
+   "bronze_rows": 135905,
+   "bronze_nulls": 2838,
+   "expected_silver": 133067,
+   "silver_rows": 133067,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2019,
+   "bronze_rows": 136467,
+   "bronze_nulls": 2483,
+   "expected_silver": 133984,
+   "silver_rows": 133984,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2020,
+   "bronze_rows": 134254,
+   "bronze_nulls": 2554,
+   "expected_silver": 131700,
+   "silver_rows": 131700,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2021,
+   "bronze_rows": 135761,
+   "bronze_nulls": 3110,
+   "expected_silver": 132651,
+   "silver_rows": 132651,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2022,
+   "bronze_rows": 135424,
+   "bronze_nulls": 2656,
+   "expected_silver": 132768,
+   "silver_rows": 132768,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2023,
+   "bronze_rows": 136845,
+   "bronze_nulls": 2659,
+   "expected_silver": 134186,
+   "silver_rows": 134186,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2024,
+   "bronze_rows": 135831,
+   "bronze_nulls": 2551,
+   "expected_silver": 133280,
+   "silver_rows": 133280,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2025,
+   "bronze_rows": 135970,
+   "bronze_nulls": 3173,
+   "expected_silver": 132797,
+   "silver_rows": 132797,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2016,
+   "bronze_rows": 34338,
+   "bronze_nulls": 367,
+   "expected_silver": 33971,
+   "silver_rows": 33971,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2017,
+   "bronze_rows": 32829,
+   "bronze_nulls": 586,
+   "expected_silver": 32243,
+   "silver_rows": 32243,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2018,
+   "bronze_rows": 32123,
+   "bronze_nulls": 1898,
+   "expected_silver": 30225,
+   "silver_rows": 30225,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2019,
+   "bronze_rows": 32113,
+   "bronze_nulls": 1167,
+   "expected_silver": 30946,
+   "silver_rows": 30946,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2020,
+   "bronze_rows": 31555,
+   "bronze_nulls": 1134,
+   "expected_silver": 30421,
+   "silver_rows": 30421,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2021,
+   "bronze_rows": 31088,
+   "bronze_nulls": 894,
+   "expected_silver": 30194,
+   "silver_rows": 30194,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2022,
+   "bronze_rows": 31157,
+   "bronze_nulls": 836,
+   "expected_silver": 30321,
+   "silver_rows": 30321,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2023,
+   "bronze_rows": 31280,
+   "bronze_nulls": 3557,
+   "expected_silver": 27723,
+   "silver_rows": 27723,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2024,
+   "bronze_rows": 27966,
+   "bronze_nulls": 411,
+   "expected_silver": 27555,
+   "silver_rows": 27555,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2025,
+   "bronze_rows": 27534,
+   "bronze_nulls": 736,
+   "expected_silver": 26798,
+   "silver_rows": 26798,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2016,
+   "bronze_rows": 95226,
+   "bronze_nulls": 1513,
+   "expected_silver": 93713,
+   "silver_rows": 93713,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2017,
+   "bronze_rows": 94957,
+   "bronze_nulls": 3251,
+   "expected_silver": 91706,
+   "silver_rows": 91706,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2018,
+   "bronze_rows": 93898,
+   "bronze_nulls": 2275,
+   "expected_silver": 91623,
+   "silver_rows": 91623,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2019,
+   "bronze_rows": 94957,
+   "bronze_nulls": 1688,
+   "expected_silver": 93269,
+   "silver_rows": 93269,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2020,
+   "bronze_rows": 97003,
+   "bronze_nulls": 2979,
+   "expected_silver": 94024,
+   "silver_rows": 94024,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2021,
+   "bronze_rows": 97586,
+   "bronze_nulls": 1828,
+   "expected_silver": 95758,
+   "silver_rows": 95758,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2022,
+   "bronze_rows": 97718,
+   "bronze_nulls": 2304,
+   "expected_silver": 95414,
+   "silver_rows": 95414,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2023,
+   "bronze_rows": 100133,
+   "bronze_nulls": 2255,
+   "expected_silver": 97878,
+   "silver_rows": 97878,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2024,
+   "bronze_rows": 100088,
+   "bronze_nulls": 2365,
+   "expected_silver": 97723,
+   "silver_rows": 97723,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2025,
+   "bronze_rows": 100928,
+   "bronze_nulls": 2891,
+   "expected_silver": 98037,
+   "silver_rows": 98037,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2016,
+   "bronze_rows": 48498,
+   "bronze_nulls": 663,
+   "expected_silver": 47835,
+   "silver_rows": 47835,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2017,
+   "bronze_rows": 45537,
+   "bronze_nulls": 1230,
+   "expected_silver": 44307,
+   "silver_rows": 44307,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2018,
+   "bronze_rows": 44125,
+   "bronze_nulls": 3902,
+   "expected_silver": 40223,
+   "silver_rows": 40223,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2019,
+   "bronze_rows": 41057,
+   "bronze_nulls": 3109,
+   "expected_silver": 37948,
+   "silver_rows": 37948,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2020,
+   "bronze_rows": 40271,
+   "bronze_nulls": 2302,
+   "expected_silver": 37969,
+   "silver_rows": 37969,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2021,
+   "bronze_rows": 38950,
+   "bronze_nulls": 1767,
+   "expected_silver": 37183,
+   "silver_rows": 37183,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2022,
+   "bronze_rows": 38634,
+   "bronze_nulls": 1665,
+   "expected_silver": 36969,
+   "silver_rows": 36969,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2023,
+   "bronze_rows": 37520,
+   "bronze_nulls": 4081,
+   "expected_silver": 33439,
+   "silver_rows": 33439,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2024,
+   "bronze_rows": 34339,
+   "bronze_nulls": 2356,
+   "expected_silver": 31983,
+   "silver_rows": 31983,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2025,
+   "bronze_rows": 31786,
+   "bronze_nulls": 2627,
+   "expected_silver": 29159,
+   "silver_rows": 29159,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2016,
+   "bronze_rows": 50976,
+   "bronze_nulls": 1814,
+   "expected_silver": 49162,
+   "silver_rows": 49162,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2017,
+   "bronze_rows": 55774,
+   "bronze_nulls": 2237,
+   "expected_silver": 53537,
+   "silver_rows": 53537,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2018,
+   "bronze_rows": 59657,
+   "bronze_nulls": 2321,
+   "expected_silver": 57336,
+   "silver_rows": 57336,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2019,
+   "bronze_rows": 76954,
+   "bronze_nulls": 2425,
+   "expected_silver": 74529,
+   "silver_rows": 74529,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2020,
+   "bronze_rows": 80004,
+   "bronze_nulls": 2472,
+   "expected_silver": 77532,
+   "silver_rows": 77532,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2021,
+   "bronze_rows": 95663,
+   "bronze_nulls": 5842,
+   "expected_silver": 89821,
+   "silver_rows": 89821,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2022,
+   "bronze_rows": 100986,
+   "bronze_nulls": 3551,
+   "expected_silver": 97435,
+   "silver_rows": 97435,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2023,
+   "bronze_rows": 109664,
+   "bronze_nulls": 5666,
+   "expected_silver": 103998,
+   "silver_rows": 103998,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2024,
+   "bronze_rows": 118682,
+   "bronze_nulls": 4520,
+   "expected_silver": 114162,
+   "silver_rows": 114162,
+   "match": true
+  },
+  {
+   "layer": "bronze_non_null_to_silver",
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2025,
+   "bronze_rows": 122926,
+   "bronze_nulls": 3335,
+   "expected_silver": 119591,
+   "silver_rows": 119591,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2016,
+   "expected_gold": 133010,
+   "gold_rows": 133010,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2017,
+   "expected_gold": 133340,
+   "gold_rows": 133340,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2018,
+   "expected_gold": 133067,
+   "gold_rows": 133067,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2019,
+   "expected_gold": 133984,
+   "gold_rows": 133984,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2020,
+   "expected_gold": 131700,
+   "gold_rows": 131700,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2021,
+   "expected_gold": 132651,
+   "gold_rows": 132651,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2022,
+   "expected_gold": 132768,
+   "gold_rows": 132768,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2023,
+   "expected_gold": 134186,
+   "gold_rows": 134186,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2024,
+   "expected_gold": 133280,
+   "gold_rows": 133280,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 1,
+   "year": 2025,
+   "expected_gold": 132797,
+   "gold_rows": 132797,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2016,
+   "expected_gold": 47835,
+   "gold_rows": 47835,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2017,
+   "expected_gold": 44307,
+   "gold_rows": 44307,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2018,
+   "expected_gold": 40223,
+   "gold_rows": 40223,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2019,
+   "expected_gold": 37948,
+   "gold_rows": 37948,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2020,
+   "expected_gold": 37969,
+   "gold_rows": 37969,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2021,
+   "expected_gold": 37183,
+   "gold_rows": 37183,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2022,
+   "expected_gold": 36969,
+   "gold_rows": 36969,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2023,
+   "expected_gold": 33439,
+   "gold_rows": 33439,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2024,
+   "expected_gold": 31983,
+   "gold_rows": 31983,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 4,
+   "year": 2025,
+   "expected_gold": 29159,
+   "gold_rows": 29159,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2016,
+   "expected_gold": 141146,
+   "gold_rows": 141146,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2017,
+   "expected_gold": 142000,
+   "gold_rows": 142000,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2018,
+   "expected_gold": 142149,
+   "gold_rows": 142149,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2019,
+   "expected_gold": 143122,
+   "gold_rows": 143122,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2020,
+   "expected_gold": 141166,
+   "gold_rows": 141166,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2021,
+   "expected_gold": 142733,
+   "gold_rows": 142733,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2022,
+   "expected_gold": 141751,
+   "gold_rows": 141751,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2023,
+   "expected_gold": 143290,
+   "gold_rows": 143290,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2024,
+   "expected_gold": 142617,
+   "gold_rows": 142617,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 5,
+   "year": 2025,
+   "expected_gold": 141423,
+   "gold_rows": 141423,
+   "source": "derived_no2_daily",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2016,
+   "expected_gold": 49162,
+   "gold_rows": 49162,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2017,
+   "expected_gold": 53537,
+   "gold_rows": 53537,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2018,
+   "expected_gold": 57336,
+   "gold_rows": 57336,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2019,
+   "expected_gold": 74529,
+   "gold_rows": 74529,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2020,
+   "expected_gold": 77532,
+   "gold_rows": 77532,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2021,
+   "expected_gold": 89821,
+   "gold_rows": 89821,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2022,
+   "expected_gold": 97435,
+   "gold_rows": 97435,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2023,
+   "expected_gold": 103998,
+   "gold_rows": 103998,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2024,
+   "expected_gold": 114162,
+   "gold_rows": 114162,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_daily",
+   "component_id": 9,
+   "year": 2025,
+   "expected_gold": 119591,
+   "gold_rows": 119591,
+   "source": "silver_daily_scope",
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2016,
+   "expected_gold": 33971,
+   "gold_rows": 33971,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2017,
+   "expected_gold": 32243,
+   "gold_rows": 32243,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2018,
+   "expected_gold": 30225,
+   "gold_rows": 30225,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2019,
+   "expected_gold": 30946,
+   "gold_rows": 30946,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2020,
+   "expected_gold": 30421,
+   "gold_rows": 30421,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2021,
+   "expected_gold": 30194,
+   "gold_rows": 30194,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2022,
+   "expected_gold": 30321,
+   "gold_rows": 30321,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2023,
+   "expected_gold": 27723,
+   "gold_rows": 27723,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2024,
+   "expected_gold": 27555,
+   "gold_rows": 27555,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 2,
+   "year": 2025,
+   "expected_gold": 26798,
+   "gold_rows": 26798,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2016,
+   "expected_gold": 93713,
+   "gold_rows": 93713,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2017,
+   "expected_gold": 91706,
+   "gold_rows": 91706,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2018,
+   "expected_gold": 91623,
+   "gold_rows": 91623,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2019,
+   "expected_gold": 93269,
+   "gold_rows": 93269,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2020,
+   "expected_gold": 94024,
+   "gold_rows": 94024,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2021,
+   "expected_gold": 95758,
+   "gold_rows": 95758,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2022,
+   "expected_gold": 95414,
+   "gold_rows": 95414,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2023,
+   "expected_gold": 97878,
+   "gold_rows": 97878,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2024,
+   "expected_gold": 97723,
+   "gold_rows": 97723,
+   "match": true
+  },
+  {
+   "layer": "silver_to_gold_8h",
+   "component_id": 3,
+   "year": 2025,
+   "expected_gold": 98037,
+   "gold_rows": 98037,
+   "match": true
+  }
+ ],
+ "analytics": {
+  "01_annual_mean_rank_per_land.sql": {
+   "rows": 3865,
+   "columns": [
+    "year",
+    "land",
+    "station_name",
+    "station_type",
+    "annual_mean",
+    "days_measured",
+    "rank_in_land"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Am Neckartor",
+     "traffic",
+     "37.3",
+     "353",
+     "1"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Reutlingen Lederstra\u00dfe-Ost",
+     "traffic",
+     "27.5",
+     "354",
+     "2"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Markgr\u00f6ningen Grabenstra\u00dfe",
+     "traffic",
+     "25.9",
+     "351",
+     "3"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Esslingen Grabbrunnenstra\u00dfe",
+     "traffic",
+     "25.4",
+     "354",
+     "4"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Backnang Eugen-Adolff-Stra\u00dfe",
+     "traffic",
+     "25.3",
+     "343",
+     "5"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Arnulf-Klett-Platz",
+     "traffic",
+     "24.7",
+     "354",
+     "6"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "T\u00fcbingen M\u00fchlstra\u00dfe",
+     "traffic",
+     "24.6",
+     "348",
+     "7"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Ludwigsburg Friedrichstra\u00dfe",
+     "traffic",
+     "24.0",
+     "354",
+     "8"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Heilbronn Weinsberger Stra\u00dfe-Ost",
+     "traffic",
+     "23.4",
+     "354",
+     "9"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Hohenheimer Stra\u00dfe",
+     "traffic",
+     "23.3",
+     "353",
+     "10"
+    ]
+   ]
+  },
+  "02_pm10_exceedance_days_by_land.sql": {
+   "rows": 170,
+   "columns": [
+    "year",
+    "land",
+    "stations_reporting",
+    "total_exceedance_days",
+    "pct_days_over_limit"
+   ],
+   "top_rows": [
+    [
+     "2017",
+     "North Rhine-Westphalia",
+     "67",
+     "531",
+     "2.33"
+    ],
+    [
+     "2018",
+     "North Rhine-Westphalia",
+     "66",
+     "515",
+     "2.24"
+    ],
+    [
+     "2017",
+     "Baden-W\u00fcrttemberg",
+     "44",
+     "498",
+     "3.23"
+    ],
+    [
+     "2017",
+     "Bavaria",
+     "32",
+     "370",
+     "3.3"
+    ],
+    [
+     "2016",
+     "North Rhine-Westphalia",
+     "62",
+     "275",
+     "1.28"
+    ],
+    [
+     "2025",
+     "North Rhine-Westphalia",
+     "67",
+     "272",
+     "1.18"
+    ],
+    [
+     "2019",
+     "North Rhine-Westphalia",
+     "65",
+     "270",
+     "1.19"
+    ],
+    [
+     "2017",
+     "Brandenburg",
+     "24",
+     "267",
+     "3.18"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "47",
+     "263",
+     "1.59"
+    ],
+    [
+     "2017",
+     "Saxony",
+     "24",
+     "246",
+     "2.92"
+    ]
+   ]
+  },
+  "03_monthly_trend_moving_average.sql": {
+   "rows": 120,
+   "columns": [
+    "year",
+    "month",
+    "monthly_mean",
+    "change_vs_prev_month",
+    "moving_avg_3m"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "1",
+     "21.25",
+     "None",
+     "21.25"
+    ],
+    [
+     "2016",
+     "2",
+     "16.13",
+     "-5.12",
+     "18.69"
+    ],
+    [
+     "2016",
+     "3",
+     "20.8",
+     "4.67",
+     "19.39"
+    ],
+    [
+     "2016",
+     "4",
+     "16.2",
+     "-4.6",
+     "17.71"
+    ],
+    [
+     "2016",
+     "5",
+     "16.49",
+     "0.29",
+     "17.83"
+    ],
+    [
+     "2016",
+     "6",
+     "14.65",
+     "-1.84",
+     "15.78"
+    ],
+    [
+     "2016",
+     "7",
+     "15.22",
+     "0.57",
+     "15.45"
+    ],
+    [
+     "2016",
+     "8",
+     "15.05",
+     "-0.17",
+     "14.97"
+    ],
+    [
+     "2016",
+     "9",
+     "20.79",
+     "5.74",
+     "17.02"
+    ],
+    [
+     "2016",
+     "10",
+     "16.71",
+     "-4.08",
+     "17.52"
+    ]
+   ]
+  },
+  "04_top10_worst_stations.sql": {
+   "rows": 100,
+   "columns": [
+    "year",
+    "station_name",
+    "station_city",
+    "land",
+    "station_type",
+    "annual_mean",
+    "exceedance_days",
+    "rn"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "Stuttgart Am Neckartor",
+     "Stuttgart",
+     "Baden-W\u00fcrttemberg",
+     "traffic",
+     "37.3",
+     "60",
+     "1"
+    ],
+    [
+     "2016",
+     "Berlin Karl-Marx-Stra\u00dfe",
+     "Berlin",
+     "Berlin",
+     "traffic",
+     "29.3",
+     "17",
+     "2"
+    ],
+    [
+     "2016",
+     "Reutlingen Lederstra\u00dfe-Ost",
+     "Reutlingen",
+     "Baden-W\u00fcrttemberg",
+     "traffic",
+     "27.5",
+     "21",
+     "3"
+    ],
+    [
+     "2016",
+     "Halle/Paracelsusstr.",
+     "Halle/Saale",
+     "Saxony-Anhalt",
+     "traffic",
+     "27.4",
+     "18",
+     "4"
+    ],
+    [
+     "2016",
+     "Gelsenkirchen Kurt-Schumacher-Stra\u00dfe",
+     "Gelsenkirchen",
+     "North Rhine-Westphalia",
+     "traffic",
+     "27.4",
+     "24",
+     "5"
+    ],
+    [
+     "2016",
+     "Leipzig L\u00fctzner Str.",
+     "Leipzig",
+     "Saxony",
+     "traffic",
+     "27.1",
+     "20",
+     "6"
+    ],
+    [
+     "2016",
+     "Berlin Frankfurter Allee",
+     "Berlin",
+     "Berlin",
+     "traffic",
+     "27.1",
+     "13",
+     "7"
+    ],
+    [
+     "2016",
+     "Duisburg Kiebitzm\u00fchlenstra\u00dfe",
+     "Duisburg",
+     "North Rhine-Westphalia",
+     "industry",
+     "27.0",
+     "13",
+     "8"
+    ],
+    [
+     "2016",
+     "K\u00f6ln Clevischer Ring",
+     "K\u00f6ln",
+     "North Rhine-Westphalia",
+     "traffic",
+     "26.5",
+     "8",
+     "9"
+    ],
+    [
+     "2016",
+     "Hagen Graf-von-Galen-Ring",
+     "Hagen",
+     "North Rhine-Westphalia",
+     "traffic",
+     "26.3",
+     "15",
+     "10"
+    ]
+   ]
+  },
+  "05_traffic_vs_background.sql": {
+   "rows": 30,
+   "columns": [
+    "year",
+    "station_type",
+    "stations",
+    "avg_value",
+    "exceedance_days"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "traffic",
+     "128",
+     "21.6",
+     "873"
+    ],
+    [
+     "2016",
+     "industry",
+     "30",
+     "19.4",
+     "139"
+    ],
+    [
+     "2016",
+     "background",
+     "224",
+     "15.5",
+     "459"
+    ],
+    [
+     "2017",
+     "traffic",
+     "124",
+     "21.5",
+     "1699"
+    ],
+    [
+     "2017",
+     "industry",
+     "32",
+     "19.3",
+     "294"
+    ],
+    [
+     "2017",
+     "background",
+     "230",
+     "15.4",
+     "1396"
+    ],
+    [
+     "2018",
+     "traffic",
+     "124",
+     "22.2",
+     "1195"
+    ],
+    [
+     "2018",
+     "industry",
+     "31",
+     "20.9",
+     "267"
+    ],
+    [
+     "2018",
+     "background",
+     "229",
+     "16.9",
+     "1006"
+    ],
+    [
+     "2019",
+     "traffic",
+     "125",
+     "19.2",
+     "737"
+    ]
+   ]
+  },
+  "06_no2_annual_limit_breaches.sql": {
+   "rows": 204,
+   "columns": [
+    "year",
+    "land",
+    "station_name",
+    "station_type",
+    "annual_mean_no2",
+    "breaches_eu_annual_limit"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Am Neckartor",
+     "traffic",
+     "81.9",
+     "True"
+    ],
+    [
+     "2016",
+     "Bavaria",
+     "M\u00fcnchen/Landshuter Allee",
+     "traffic",
+     "79.8",
+     "True"
+    ],
+    [
+     "2017",
+     "Bavaria",
+     "M\u00fcnchen/Landshuter Allee",
+     "traffic",
+     "78.2",
+     "True"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Hohenheimer Stra\u00dfe",
+     "traffic",
+     "76.2",
+     "True"
+    ],
+    [
+     "2017",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Am Neckartor",
+     "traffic",
+     "73.0",
+     "True"
+    ],
+    [
+     "2018",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Am Neckartor",
+     "traffic",
+     "71.5",
+     "True"
+    ],
+    [
+     "2017",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Hohenheimer Stra\u00dfe",
+     "traffic",
+     "68.9",
+     "True"
+    ],
+    [
+     "2018",
+     "Bavaria",
+     "M\u00fcnchen/Landshuter Allee",
+     "traffic",
+     "66.5",
+     "True"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "Reutlingen Lederstra\u00dfe-Ost",
+     "traffic",
+     "66.1",
+     "True"
+    ],
+    [
+     "2018",
+     "Baden-W\u00fcrttemberg",
+     "Stuttgart Hohenheimer Stra\u00dfe",
+     "traffic",
+     "65.6",
+     "True"
+    ]
+   ]
+  },
+  "07_ozone_summer_peaks.sql": {
+   "rows": 30,
+   "columns": [
+    "year",
+    "station_setting",
+    "stations",
+    "avg_daily_max_8h",
+    "highest_daily_max_8h"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "rural",
+     "84",
+     "87.2",
+     "192.0"
+    ],
+    [
+     "2016",
+     "suburban",
+     "81",
+     "85.3",
+     "194.0"
+    ],
+    [
+     "2016",
+     "urban",
+     "104",
+     "80.9",
+     "192.0"
+    ],
+    [
+     "2017",
+     "suburban",
+     "80",
+     "88.3",
+     "201.0"
+    ],
+    [
+     "2017",
+     "rural",
+     "85",
+     "88.1",
+     "208.0"
+    ],
+    [
+     "2017",
+     "urban",
+     "101",
+     "84.3",
+     "199.0"
+    ],
+    [
+     "2018",
+     "rural",
+     "84",
+     "105.7",
+     "201.0"
+    ],
+    [
+     "2018",
+     "suburban",
+     "80",
+     "105.5",
+     "210.0"
+    ],
+    [
+     "2018",
+     "urban",
+     "100",
+     "101.1",
+     "211.0"
+    ],
+    [
+     "2019",
+     "rural",
+     "84",
+     "102.2",
+     "232.0"
+    ]
+   ]
+  },
+  "08_station_data_completeness.sql": {
+   "rows": 454,
+   "columns": [
+    "station_name",
+    "land",
+    "station_type",
+    "days_reported",
+    "days_in_scope",
+    "pct_complete"
+   ],
+   "top_rows": [
+    [
+     "Stuttgart Hauptst\u00e4tter Stra\u00dfe",
+     "Baden-W\u00fcrttemberg",
+     "traffic",
+     "1",
+     "3652",
+     "0.0"
+    ],
+    [
+     "Ludwigsburg Schlossstra\u00dfe",
+     "Baden-W\u00fcrttemberg",
+     "traffic",
+     "1",
+     "3652",
+     "0.0"
+    ],
+    [
+     "D\u00fcsseldorf-Eller",
+     "North Rhine-Westphalia",
+     "background",
+     "14",
+     "3652",
+     "0.4"
+    ],
+    [
+     "Hamburg Billstedt",
+     "Hamburg",
+     "background",
+     "17",
+     "3652",
+     "0.5"
+    ],
+    [
+     "Mainz-Hechtsheim",
+     "Rhineland-Palatinate",
+     "background",
+     "133",
+     "3652",
+     "3.6"
+    ],
+    [
+     "Koblenz-Friedrich-Ebert-Ring",
+     "Rhineland-Palatinate",
+     "background",
+     "156",
+     "3652",
+     "4.3"
+    ],
+    [
+     "Stolberg Aachener Stra\u00dfe",
+     "North Rhine-Westphalia",
+     "industry",
+     "177",
+     "3652",
+     "4.8"
+    ],
+    [
+     "Kamp-Lintfort Eyller-Berg-Stra\u00dfe",
+     "North Rhine-Westphalia",
+     "industry",
+     "175",
+     "3652",
+     "4.8"
+    ],
+    [
+     "Rimberg",
+     "Hesse",
+     "background",
+     "182",
+     "3652",
+     "5.0"
+    ],
+    [
+     "Luckenwalde",
+     "Brandenburg",
+     "background",
+     "290",
+     "3652",
+     "7.9"
+    ]
+   ]
+  },
+  "09_lockdown_2020_comparison.sql": {
+   "rows": 30,
+   "columns": [
+    "year",
+    "station_type",
+    "spring_mean",
+    "days_measured"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "background",
+     "15.8",
+     "41583"
+    ],
+    [
+     "2016",
+     "industry",
+     "19.4",
+     "4557"
+    ],
+    [
+     "2016",
+     "traffic",
+     "30.9",
+     "22756"
+    ],
+    [
+     "2017",
+     "background",
+     "15.3",
+     "42039"
+    ],
+    [
+     "2017",
+     "industry",
+     "19.0",
+     "4917"
+    ],
+    [
+     "2017",
+     "traffic",
+     "30.1",
+     "22295"
+    ],
+    [
+     "2018",
+     "background",
+     "17.8",
+     "42404"
+    ],
+    [
+     "2018",
+     "industry",
+     "22.1",
+     "4753"
+    ],
+    [
+     "2018",
+     "traffic",
+     "31.9",
+     "22326"
+    ],
+    [
+     "2019",
+     "background",
+     "14.0",
+     "42783"
+    ]
+   ]
+  },
+  "10_yoy_change_per_station.sql": {
+   "rows": 3865,
+   "columns": [
+    "station_name",
+    "land",
+    "year",
+    "annual_mean",
+    "change_vs_prev_year"
+   ],
+   "top_rows": [
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2016",
+     "22.5",
+     "None"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2017",
+     "20.9",
+     "-1.6"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2018",
+     "20.5",
+     "-0.4"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2019",
+     "20.1",
+     "-0.4"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2020",
+     "16.7",
+     "-3.4"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2021",
+     "17.8",
+     "1.1"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2022",
+     "19.9",
+     "2.1"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2023",
+     "16.5",
+     "-3.4"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2024",
+     "15.7",
+     "-0.8"
+    ],
+    [
+     "Aachen Wilhelmstra\u00dfe",
+     "North Rhine-Westphalia",
+     "2025",
+     "17.9",
+     "2.2"
+    ]
+   ]
+  },
+  "11_weekend_effect.sql": {
+   "rows": 20,
+   "columns": [
+    "year",
+    "day_kind",
+    "avg_pm10",
+    "days_measured"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "weekday",
+     "22.2",
+     "31719"
+    ],
+    [
+     "2016",
+     "weekend",
+     "20.0",
+     "13031"
+    ],
+    [
+     "2017",
+     "weekday",
+     "22.3",
+     "30819"
+    ],
+    [
+     "2017",
+     "weekend",
+     "19.3",
+     "12399"
+    ],
+    [
+     "2018",
+     "weekday",
+     "23.0",
+     "30836"
+    ],
+    [
+     "2018",
+     "weekend",
+     "20.3",
+     "12237"
+    ],
+    [
+     "2019",
+     "weekday",
+     "20.0",
+     "30767"
+    ],
+    [
+     "2019",
+     "weekend",
+     "17.3",
+     "12386"
+    ],
+    [
+     "2020",
+     "weekday",
+     "17.6",
+     "29689"
+    ],
+    [
+     "2020",
+     "weekend",
+     "16.0",
+     "11730"
+    ]
+   ]
+  },
+  "12_seasonal_pattern.sql": {
+   "rows": 120,
+   "columns": [
+    "year",
+    "season",
+    "station_type",
+    "avg_pm10",
+    "max_daily_pm10"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "winter",
+     "traffic",
+     "24.9",
+     "175.0"
+    ],
+    [
+     "2016",
+     "winter",
+     "industry",
+     "21.6",
+     "112.0"
+    ],
+    [
+     "2016",
+     "winter",
+     "background",
+     "17.3",
+     "149.0"
+    ],
+    [
+     "2016",
+     "spring",
+     "traffic",
+     "21.6",
+     "116.0"
+    ],
+    [
+     "2016",
+     "spring",
+     "industry",
+     "19.6",
+     "125.0"
+    ],
+    [
+     "2016",
+     "spring",
+     "background",
+     "15.5",
+     "74.0"
+    ],
+    [
+     "2016",
+     "summer",
+     "traffic",
+     "17.6",
+     "136.0"
+    ],
+    [
+     "2016",
+     "summer",
+     "industry",
+     "16.4",
+     "49.0"
+    ],
+    [
+     "2016",
+     "summer",
+     "background",
+     "13.3",
+     "98.0"
+    ],
+    [
+     "2016",
+     "autumn",
+     "traffic",
+     "22.2",
+     "138.0"
+    ]
+   ]
+  },
+  "13_stations_breaching_35_exceedance_days.sql": {
+   "rows": 2,
+   "columns": [
+    "year",
+    "station_name",
+    "station_city",
+    "land",
+    "station_type",
+    "exceedance_days"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "Stuttgart Am Neckartor",
+     "Stuttgart",
+     "Baden-W\u00fcrttemberg",
+     "traffic",
+     "60"
+    ],
+    [
+     "2017",
+     "Stuttgart Am Neckartor",
+     "Stuttgart",
+     "Baden-W\u00fcrttemberg",
+     "traffic",
+     "43"
+    ]
+   ]
+  },
+  "14_worst_pollution_days_national.sql": {
+   "rows": 20,
+   "columns": [
+    "date",
+    "national_mean",
+    "stations_over_limit",
+    "rnk"
+   ],
+   "top_rows": [
+    [
+     "2021-02-25 00:00:00",
+     "67.4",
+     "306",
+     "1"
+    ],
+    [
+     "2017-01-23 00:00:00",
+     "63.8",
+     "215",
+     "2"
+    ],
+    [
+     "2024-03-30 00:00:00",
+     "60.4",
+     "170",
+     "3"
+    ],
+    [
+     "2017-02-15 00:00:00",
+     "60.0",
+     "254",
+     "4"
+    ],
+    [
+     "2017-02-10 00:00:00",
+     "57.2",
+     "278",
+     "5"
+    ],
+    [
+     "2018-02-09 00:00:00",
+     "56.4",
+     "258",
+     "6"
+    ],
+    [
+     "2018-02-08 00:00:00",
+     "55.5",
+     "247",
+     "7"
+    ],
+    [
+     "2017-02-14 00:00:00",
+     "55.1",
+     "208",
+     "8"
+    ],
+    [
+     "2018-03-03 00:00:00",
+     "54.5",
+     "233",
+     "9"
+    ],
+    [
+     "2017-02-11 00:00:00",
+     "54.2",
+     "235",
+     "10"
+    ]
+   ]
+  },
+  "15_land_ranking_annual.sql": {
+   "rows": 170,
+   "columns": [
+    "year",
+    "land",
+    "annual_mean",
+    "stations",
+    "land_rank",
+    "gap_to_cleanest"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "Berlin",
+     "23.0",
+     "11",
+     "1",
+     "12.2"
+    ],
+    [
+     "2016",
+     "Brandenburg",
+     "19.5",
+     "25",
+     "2",
+     "8.7"
+    ],
+    [
+     "2016",
+     "North Rhine-Westphalia",
+     "19.5",
+     "62",
+     "2",
+     "8.7"
+    ],
+    [
+     "2016",
+     "Bremen",
+     "19.2",
+     "8",
+     "3",
+     "8.4"
+    ],
+    [
+     "2016",
+     "Hamburg",
+     "18.8",
+     "12",
+     "4",
+     "8.0"
+    ],
+    [
+     "2016",
+     "Baden-W\u00fcrttemberg",
+     "18.3",
+     "47",
+     "5",
+     "7.5"
+    ],
+    [
+     "2016",
+     "Saxony-Anhalt",
+     "18.2",
+     "23",
+     "6",
+     "7.4"
+    ],
+    [
+     "2016",
+     "Saxony",
+     "17.9",
+     "24",
+     "7",
+     "7.1"
+    ],
+    [
+     "2016",
+     "Schleswig-Holstein",
+     "17.8",
+     "9",
+     "8",
+     "7.0"
+    ],
+    [
+     "2016",
+     "Mecklenburg-West Pomerania",
+     "17.4",
+     "15",
+     "9",
+     "6.6"
+    ]
+   ]
+  },
+  "16_same_month_yoy.sql": {
+   "rows": 120,
+   "columns": [
+    "year",
+    "month",
+    "monthly_mean",
+    "same_month_last_year",
+    "yoy_change"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "1",
+     "21.25",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "2",
+     "16.13",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "3",
+     "20.8",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "4",
+     "16.2",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "5",
+     "16.49",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "6",
+     "14.65",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "7",
+     "15.22",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "8",
+     "15.05",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "9",
+     "20.79",
+     "None",
+     "None"
+    ],
+    [
+     "2016",
+     "10",
+     "16.71",
+     "None",
+     "None"
+    ]
+   ]
+  },
+  "17_first_vs_last_quarter.sql": {
+   "rows": 170,
+   "columns": [
+    "land",
+    "year",
+    "q1_mean",
+    "q4_mean",
+    "change_within_year"
+   ],
+   "top_rows": [
+    [
+     "Bavaria",
+     "2017",
+     "27.3",
+     "14.4",
+     "-12.9"
+    ],
+    [
+     "Saxony",
+     "2017",
+     "25.1",
+     "12.8",
+     "-12.3"
+    ],
+    [
+     "Brandenburg",
+     "2017",
+     "27.1",
+     "15.2",
+     "-11.9"
+    ],
+    [
+     "Baden-W\u00fcrttemberg",
+     "2017",
+     "26.9",
+     "15.1",
+     "-11.8"
+    ],
+    [
+     "Berlin",
+     "2017",
+     "30.2",
+     "19.6",
+     "-10.7"
+    ],
+    [
+     "Bremen",
+     "2017",
+     "26.4",
+     "15.7",
+     "-10.7"
+    ],
+    [
+     "Schleswig-Holstein",
+     "2017",
+     "25.0",
+     "14.4",
+     "-10.6"
+    ],
+    [
+     "Mecklenburg-West Pomerania",
+     "2017",
+     "25.2",
+     "14.8",
+     "-10.4"
+    ],
+    [
+     "Saxony-Anhalt",
+     "2017",
+     "24.6",
+     "14.2",
+     "-10.3"
+    ],
+    [
+     "Hamburg",
+     "2017",
+     "25.0",
+     "15.2",
+     "-9.8"
+    ]
+   ]
+  },
+  "18_component_coverage_by_year.sql": {
+   "rows": 40,
+   "columns": [
+    "year",
+    "component_code",
+    "stations_reporting",
+    "measurements",
+    "first_date",
+    "last_date"
+   ],
+   "top_rows": [
+    [
+     "2016",
+     "NO2",
+     "404",
+     "141146",
+     "2016-01-02 00:00:00",
+     "2016-12-31 00:00:00"
+    ],
+    [
+     "2016",
+     "PM10",
+     "382",
+     "133010",
+     "2016-01-02 00:00:00",
+     "2016-12-31 00:00:00"
+    ],
+    [
+     "2016",
+     "PM2",
+     "144",
+     "49162",
+     "2016-01-02 00:00:00",
+     "2016-12-31 00:00:00"
+    ],
+    [
+     "2016",
+     "SO2",
+     "137",
+     "47835",
+     "2016-01-02 00:00:00",
+     "2016-12-31 00:00:00"
+    ],
+    [
+     "2017",
+     "NO2",
+     "412",
+     "142000",
+     "2017-01-02 00:00:00",
+     "2017-12-31 00:00:00"
+    ],
+    [
+     "2017",
+     "PM10",
+     "386",
+     "133340",
+     "2017-01-02 00:00:00",
+     "2017-12-31 00:00:00"
+    ],
+    [
+     "2017",
+     "PM2",
+     "158",
+     "53537",
+     "2017-01-02 00:00:00",
+     "2017-12-31 00:00:00"
+    ],
+    [
+     "2017",
+     "SO2",
+     "129",
+     "44307",
+     "2017-01-02 00:00:00",
+     "2017-12-31 00:00:00"
+    ],
+    [
+     "2018",
+     "NO2",
+     "409",
+     "142149",
+     "2018-01-02 00:00:00",
+     "2018-12-31 00:00:00"
+    ],
+    [
+     "2018",
+     "PM10",
+     "384",
+     "133067",
+     "2018-01-02 00:00:00",
+     "2018-12-31 00:00:00"
+    ]
+   ]
+  },
+  "19_exceedance_hotspot_months.sql": {
+   "rows": 20,
+   "columns": [
+    "land",
+    "year",
+    "month",
+    "exceedance_days",
+    "monthly_mean",
+    "hotspot_rank"
+   ],
+   "top_rows": [
+    [
+     "Baden-W\u00fcrttemberg",
+     "2017",
+     "1",
+     "329",
+     "35.3",
+     "1"
+    ],
+    [
+     "Bavaria",
+     "2017",
+     "1",
+     "249",
+     "37.4",
+     "2"
+    ],
+    [
+     "North Rhine-Westphalia",
+     "2017",
+     "2",
+     "214",
+     "28.7",
+     "3"
+    ],
+    [
+     "North Rhine-Westphalia",
+     "2017",
+     "1",
+     "206",
+     "29.6",
+     "4"
+    ],
+    [
+     "Brandenburg",
+     "2017",
+     "2",
+     "199",
+     "36.2",
+     "5"
+    ],
+    [
+     "North Rhine-Westphalia",
+     "2018",
+     "2",
+     "172",
+     "27.4",
+     "6"
+    ],
+    [
+     "Saxony-Anhalt",
+     "2017",
+     "2",
+     "149",
+     "32.3",
+     "7"
+    ],
+    [
+     "Lower Saxony",
+     "2017",
+     "2",
+     "143",
+     "27.9",
+     "8"
+    ],
+    [
+     "Saxony",
+     "2017",
+     "2",
+     "135",
+     "31.0",
+     "9"
+    ],
+    [
+     "Baden-W\u00fcrttemberg",
+     "2017",
+     "2",
+     "129",
+     "26.8",
+     "10"
+    ]
+   ]
+  },
+  "20_completeness_by_land.sql": {
+   "rows": 17,
+   "columns": [
+    "land",
+    "stations",
+    "station_days_reported",
+    "station_days_possible",
+    "pct_complete"
+   ],
+   "top_rows": [
+    [
+     "Hamburg",
+     "14",
+     "34538",
+     "51128",
+     "67.6"
+    ],
+    [
+     "North Rhine-Westphalia",
+     "87",
+     "224275",
+     "317724",
+     "70.6"
+    ],
+    [
+     "Brandenburg",
+     "31",
+     "86689",
+     "113212",
+     "76.6"
+    ],
+    [
+     "Schleswig-Holstein",
+     "12",
+     "34032",
+     "43824",
+     "77.7"
+    ],
+    [
+     "Baden-W\u00fcrttemberg",
+     "50",
+     "142036",
+     "182600",
+     "77.8"
+    ],
+    [
+     "Rhineland-Palatinate",
+     "24",
+     "68517",
+     "87648",
+     "78.2"
+    ],
+    [
+     "Berlin",
+     "14",
+     "40807",
+     "51128",
+     "79.8"
+    ],
+    [
+     "Mecklenburg-West Pomerania",
+     "19",
+     "55854",
+     "69388",
+     "80.5"
+    ],
+    [
+     "Hesse",
+     "41",
+     "121172",
+     "149732",
+     "80.9"
+    ],
+    [
+     "Saxony-Anhalt",
+     "26",
+     "79862",
+     "94952",
+     "84.1"
+    ]
+   ]
+  },
+  "21_traffic_background_correlation.sql": {
+   "rows": 1,
+   "columns": [
+    "months_paired",
+    "correlation_traffic_background",
+    "avg_traffic_premium"
+   ],
+   "top_rows": [
+    [
+     "120",
+     "0.97",
+     "4.5"
+    ]
+   ]
+  },
+  "22_percentiles_by_land.sql": {
+   "rows": 17,
+   "columns": [
+    "land",
+    "measurements",
+    "mean_pm10",
+    "median_pm10",
+    "p90_pm10",
+    "max_pm10"
+   ],
+   "top_rows": [
+    [
+     "Berlin",
+     "40807",
+     "19.7",
+     "17.0",
+     "33.0",
+     "271.0"
+    ],
+    [
+     "North Rhine-Westphalia",
+     "224275",
+     "17.4",
+     "15.0",
+     "30.0",
+     "186.0"
+    ],
+    [
+     "Hamburg",
+     "34538",
+     "17.4",
+     "15.0",
+     "29.0",
+     "135.0"
+    ],
+    [
+     "Brandenburg",
+     "86689",
+     "16.4",
+     "14.0",
+     "28.0",
+     "254.0"
+    ],
+    [
+     "Saxony-Anhalt",
+     "79862",
+     "16.0",
+     "14.0",
+     "28.0",
+     "176.0"
+    ],
+    [
+     "Bremen",
+     "28468",
+     "16.8",
+     "15.0",
+     "28.0",
+     "115.0"
+    ],
+    [
+     "Baden-W\u00fcrttemberg",
+     "142036",
+     "15.3",
+     "13.0",
+     "27.0",
+     "176.0"
+    ],
+    [
+     "Rhineland-Palatinate",
+     "68517",
+     "15.1",
+     "13.0",
+     "27.0",
+     "137.0"
+    ],
+    [
+     "Mecklenburg-West Pomerania",
+     "55854",
+     "15.6",
+     "13.0",
+     "27.0",
+     "123.0"
+    ],
+    [
+     "Bavaria",
+     "112209",
+     "15.5",
+     "14.0",
+     "27.0",
+     "209.0"
+    ]
+   ]
+  }
+ },
+ "bronze_by_component_year": [
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 135044,
+   "null_values": 2034,
+   "stations": 382
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 136071,
+   "null_values": 2731,
+   "stations": 386
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 135905,
+   "null_values": 2838,
+   "stations": 385
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 136467,
+   "null_values": 2483,
+   "stations": 389
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 134254,
+   "null_values": 2554,
+   "stations": 385
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 135761,
+   "null_values": 3110,
+   "stations": 388
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 135424,
+   "null_values": 2656,
+   "stations": 389
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 136845,
+   "null_values": 2659,
+   "stations": 388
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 135831,
+   "null_values": 2551,
+   "stations": 389
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 135970,
+   "null_values": 3173,
+   "stations": 390
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2016,
+   "rows": 34338,
+   "null_values": 367,
+   "stations": 97
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2017,
+   "rows": 32829,
+   "null_values": 586,
+   "stations": 93
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2018,
+   "rows": 32123,
+   "null_values": 1898,
+   "stations": 91
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2019,
+   "rows": 32113,
+   "null_values": 1167,
+   "stations": 91
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2020,
+   "rows": 31555,
+   "null_values": 1134,
+   "stations": 91
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2021,
+   "rows": 31088,
+   "null_values": 894,
+   "stations": 91
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2022,
+   "rows": 31157,
+   "null_values": 836,
+   "stations": 89
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2023,
+   "rows": 31280,
+   "null_values": 3557,
+   "stations": 89
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2024,
+   "rows": 27966,
+   "null_values": 411,
+   "stations": 79
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2025,
+   "rows": 27534,
+   "null_values": 736,
+   "stations": 78
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2016,
+   "rows": 95226,
+   "null_values": 1513,
+   "stations": 269
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2017,
+   "rows": 94957,
+   "null_values": 3251,
+   "stations": 269
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2018,
+   "rows": 93898,
+   "null_values": 2275,
+   "stations": 266
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2019,
+   "rows": 94957,
+   "null_values": 1688,
+   "stations": 269
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2020,
+   "rows": 97003,
+   "null_values": 2979,
+   "stations": 275
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2021,
+   "rows": 97586,
+   "null_values": 1828,
+   "stations": 279
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2022,
+   "rows": 97718,
+   "null_values": 2304,
+   "stations": 282
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2023,
+   "rows": 100133,
+   "null_values": 2255,
+   "stations": 284
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2024,
+   "rows": 100088,
+   "null_values": 2365,
+   "stations": 284
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2025,
+   "rows": 100928,
+   "null_values": 2891,
+   "stations": 286
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 48498,
+   "null_values": 663,
+   "stations": 137
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 45537,
+   "null_values": 1230,
+   "stations": 129
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 44125,
+   "null_values": 3902,
+   "stations": 125
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 41057,
+   "null_values": 3109,
+   "stations": 117
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 40271,
+   "null_values": 2302,
+   "stations": 115
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 38950,
+   "null_values": 1767,
+   "stations": 113
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 38634,
+   "null_values": 1665,
+   "stations": 113
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 37520,
+   "null_values": 4081,
+   "stations": 111
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 34339,
+   "null_values": 2356,
+   "stations": 98
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 31786,
+   "null_values": 2627,
+   "stations": 94
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 50976,
+   "null_values": 1814,
+   "stations": 144
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 55774,
+   "null_values": 2237,
+   "stations": 158
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 59657,
+   "null_values": 2321,
+   "stations": 169
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 76954,
+   "null_values": 2425,
+   "stations": 218
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 80004,
+   "null_values": 2472,
+   "stations": 226
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 95663,
+   "null_values": 5842,
+   "stations": 271
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 100986,
+   "null_values": 3551,
+   "stations": 287
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 109664,
+   "null_values": 5666,
+   "stations": 311
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 118682,
+   "null_values": 4520,
+   "stations": 339
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 122926,
+   "null_values": 3335,
+   "stations": 355
+  }
+ ],
+ "bronze_no2_hourly_by_year": [
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2016,
+   "rows": 3437232,
+   "null_values": 84903,
+   "stations": 404
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2017,
+   "rows": 3495408,
+   "null_values": 117723,
+   "stations": 412
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2018,
+   "rows": 3469956,
+   "null_values": 89522,
+   "stations": 409
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2019,
+   "rows": 3495812,
+   "null_values": 91269,
+   "stations": 413
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2020,
+   "rows": 3466592,
+   "null_values": 108235,
+   "stations": 416
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2021,
+   "rows": 3492466,
+   "null_values": 98362,
+   "stations": 416
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2022,
+   "rows": 3484839,
+   "null_values": 110874,
+   "stations": 415
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2023,
+   "rows": 3493205,
+   "null_values": 86519,
+   "stations": 413
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2024,
+   "rows": 3487375,
+   "null_values": 98442,
+   "stations": 415
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2025,
+   "rows": 3461751,
+   "null_values": 107567,
+   "stations": 411
+  }
+ ],
+ "silver_by_component_year": [
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 133010
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 133340
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 133067
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 133984
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 131700
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 132651
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 132768
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 134186
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 133280
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 132797
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2016,
+   "rows": 33971
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2017,
+   "rows": 32243
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2018,
+   "rows": 30225
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2019,
+   "rows": 30946
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2020,
+   "rows": 30421
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2021,
+   "rows": 30194
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2022,
+   "rows": 30321
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2023,
+   "rows": 27723
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2024,
+   "rows": 27555
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2025,
+   "rows": 26798
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2016,
+   "rows": 93713
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2017,
+   "rows": 91706
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2018,
+   "rows": 91623
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2019,
+   "rows": 93269
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2020,
+   "rows": 94024
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2021,
+   "rows": 95758
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2022,
+   "rows": 95414
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2023,
+   "rows": 97878
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2024,
+   "rows": 97723
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2025,
+   "rows": 98037
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 47835
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 44307
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 40223
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 37948
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 37969
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 37183
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 36969
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 33439
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 31983
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 29159
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 49162
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 53537
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 57336
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 74529
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 77532
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 89821
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 97435
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 103998
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 114162
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 119591
+  }
+ ],
+ "gold_by_component_year": [
+  {
+   "component_id": 1,
+   "year": 2016,
+   "rows": 133010
+  },
+  {
+   "component_id": 1,
+   "year": 2017,
+   "rows": 133340
+  },
+  {
+   "component_id": 1,
+   "year": 2018,
+   "rows": 133067
+  },
+  {
+   "component_id": 1,
+   "year": 2019,
+   "rows": 133984
+  },
+  {
+   "component_id": 1,
+   "year": 2020,
+   "rows": 131700
+  },
+  {
+   "component_id": 1,
+   "year": 2021,
+   "rows": 132651
+  },
+  {
+   "component_id": 1,
+   "year": 2022,
+   "rows": 132768
+  },
+  {
+   "component_id": 1,
+   "year": 2023,
+   "rows": 134186
+  },
+  {
+   "component_id": 1,
+   "year": 2024,
+   "rows": 133280
+  },
+  {
+   "component_id": 1,
+   "year": 2025,
+   "rows": 132797
+  },
+  {
+   "component_id": 4,
+   "year": 2016,
+   "rows": 47835
+  },
+  {
+   "component_id": 4,
+   "year": 2017,
+   "rows": 44307
+  },
+  {
+   "component_id": 4,
+   "year": 2018,
+   "rows": 40223
+  },
+  {
+   "component_id": 4,
+   "year": 2019,
+   "rows": 37948
+  },
+  {
+   "component_id": 4,
+   "year": 2020,
+   "rows": 37969
+  },
+  {
+   "component_id": 4,
+   "year": 2021,
+   "rows": 37183
+  },
+  {
+   "component_id": 4,
+   "year": 2022,
+   "rows": 36969
+  },
+  {
+   "component_id": 4,
+   "year": 2023,
+   "rows": 33439
+  },
+  {
+   "component_id": 4,
+   "year": 2024,
+   "rows": 31983
+  },
+  {
+   "component_id": 4,
+   "year": 2025,
+   "rows": 29159
+  },
+  {
+   "component_id": 5,
+   "year": 2016,
+   "rows": 141146
+  },
+  {
+   "component_id": 5,
+   "year": 2017,
+   "rows": 142000
+  },
+  {
+   "component_id": 5,
+   "year": 2018,
+   "rows": 142149
+  },
+  {
+   "component_id": 5,
+   "year": 2019,
+   "rows": 143122
+  },
+  {
+   "component_id": 5,
+   "year": 2020,
+   "rows": 141166
+  },
+  {
+   "component_id": 5,
+   "year": 2021,
+   "rows": 142733
+  },
+  {
+   "component_id": 5,
+   "year": 2022,
+   "rows": 141751
+  },
+  {
+   "component_id": 5,
+   "year": 2023,
+   "rows": 143290
+  },
+  {
+   "component_id": 5,
+   "year": 2024,
+   "rows": 142617
+  },
+  {
+   "component_id": 5,
+   "year": 2025,
+   "rows": 141423
+  },
+  {
+   "component_id": 9,
+   "year": 2016,
+   "rows": 49162
+  },
+  {
+   "component_id": 9,
+   "year": 2017,
+   "rows": 53537
+  },
+  {
+   "component_id": 9,
+   "year": 2018,
+   "rows": 57336
+  },
+  {
+   "component_id": 9,
+   "year": 2019,
+   "rows": 74529
+  },
+  {
+   "component_id": 9,
+   "year": 2020,
+   "rows": 77532
+  },
+  {
+   "component_id": 9,
+   "year": 2021,
+   "rows": 89821
+  },
+  {
+   "component_id": 9,
+   "year": 2022,
+   "rows": 97435
+  },
+  {
+   "component_id": 9,
+   "year": 2023,
+   "rows": 103998
+  },
+  {
+   "component_id": 9,
+   "year": 2024,
+   "rows": 114162
+  },
+  {
+   "component_id": 9,
+   "year": 2025,
+   "rows": 119591
+  }
+ ],
+ "gold_8h_by_component_year": [
+  {
+   "component_id": 2,
+   "year": 2016,
+   "rows": 33971
+  },
+  {
+   "component_id": 2,
+   "year": 2017,
+   "rows": 32243
+  },
+  {
+   "component_id": 2,
+   "year": 2018,
+   "rows": 30225
+  },
+  {
+   "component_id": 2,
+   "year": 2019,
+   "rows": 30946
+  },
+  {
+   "component_id": 2,
+   "year": 2020,
+   "rows": 30421
+  },
+  {
+   "component_id": 2,
+   "year": 2021,
+   "rows": 30194
+  },
+  {
+   "component_id": 2,
+   "year": 2022,
+   "rows": 30321
+  },
+  {
+   "component_id": 2,
+   "year": 2023,
+   "rows": 27723
+  },
+  {
+   "component_id": 2,
+   "year": 2024,
+   "rows": 27555
+  },
+  {
+   "component_id": 2,
+   "year": 2025,
+   "rows": 26798
+  },
+  {
+   "component_id": 3,
+   "year": 2016,
+   "rows": 93713
+  },
+  {
+   "component_id": 3,
+   "year": 2017,
+   "rows": 91706
+  },
+  {
+   "component_id": 3,
+   "year": 2018,
+   "rows": 91623
+  },
+  {
+   "component_id": 3,
+   "year": 2019,
+   "rows": 93269
+  },
+  {
+   "component_id": 3,
+   "year": 2020,
+   "rows": 94024
+  },
+  {
+   "component_id": 3,
+   "year": 2021,
+   "rows": 95758
+  },
+  {
+   "component_id": 3,
+   "year": 2022,
+   "rows": 95414
+  },
+  {
+   "component_id": 3,
+   "year": 2023,
+   "rows": 97878
+  },
+  {
+   "component_id": 3,
+   "year": 2024,
+   "rows": 97723
+  },
+  {
+   "component_id": 3,
+   "year": 2025,
+   "rows": 98037
+  }
+ ],
+ "silver_no2_daily_by_year": [
+  {
+   "component_id": 5,
+   "year": 2016,
+   "rows": 141146
+  },
+  {
+   "component_id": 5,
+   "year": 2017,
+   "rows": 142000
+  },
+  {
+   "component_id": 5,
+   "year": 2018,
+   "rows": 142149
+  },
+  {
+   "component_id": 5,
+   "year": 2019,
+   "rows": 143122
+  },
+  {
+   "component_id": 5,
+   "year": 2020,
+   "rows": 141166
+  },
+  {
+   "component_id": 5,
+   "year": 2021,
+   "rows": 142733
+  },
+  {
+   "component_id": 5,
+   "year": 2022,
+   "rows": 141751
+  },
+  {
+   "component_id": 5,
+   "year": 2023,
+   "rows": 143290
+  },
+  {
+   "component_id": 5,
+   "year": 2024,
+   "rows": 142617
+  },
+  {
+   "component_id": 5,
+   "year": 2025,
+   "rows": 141423
+  }
+ ],
+ "silver_coverage": {
+  "min_date": "2016-01-02",
+  "max_date": "2025-12-31",
+  "distinct_dates": 3533,
+  "distinct_stations": 512
+ },
+ "watermark": [
+  [
+   1,
+   1,
+   "2025-12-31",
+   1330783
+  ],
+  [
+   2,
+   5,
+   "2025-12-31",
+   300397
+  ],
+  [
+   3,
+   5,
+   "2025-12-31",
+   949145
+  ],
+  [
+   4,
+   1,
+   "2025-12-31",
+   377015
+  ],
+  [
+   5,
+   2,
+   "2025-12-31",
+   1421397
+  ],
+  [
+   9,
+   1,
+   "2025-12-31",
+   837103
+  ]
+ ],
+ "gold_fact_total": 5215840
+}

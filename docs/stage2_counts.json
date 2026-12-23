@@ -1,0 +1,1107 @@
+{
+ "layers": {
+  "silver.measurements": 3794443,
+  "silver.no2_daily_from_hourly": 1421397,
+  "gold.dim_station": 2404,
+  "gold.dim_component": 12,
+  "gold.dim_date": 3652,
+  "gold.fact_measurements": 3966298,
+  "gold.fact_measurements_8h": 1249542
+ },
+ "bronze_by_component_year": [
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 135044,
+   "null_values": 2034,
+   "stations": 382
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 136071,
+   "null_values": 2731,
+   "stations": 386
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 135905,
+   "null_values": 2838,
+   "stations": 385
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 136467,
+   "null_values": 2483,
+   "stations": 389
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 134254,
+   "null_values": 2554,
+   "stations": 385
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 135761,
+   "null_values": 3110,
+   "stations": 388
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 135424,
+   "null_values": 2656,
+   "stations": 389
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 136845,
+   "null_values": 2659,
+   "stations": 388
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 135831,
+   "null_values": 2551,
+   "stations": 389
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 135970,
+   "null_values": 3173,
+   "stations": 390
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2016,
+   "rows": 34338,
+   "null_values": 367,
+   "stations": 97
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2017,
+   "rows": 32829,
+   "null_values": 586,
+   "stations": 93
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2018,
+   "rows": 32123,
+   "null_values": 1898,
+   "stations": 91
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2019,
+   "rows": 32113,
+   "null_values": 1167,
+   "stations": 91
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2020,
+   "rows": 31555,
+   "null_values": 1134,
+   "stations": 91
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2021,
+   "rows": 31088,
+   "null_values": 894,
+   "stations": 91
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2022,
+   "rows": 31157,
+   "null_values": 836,
+   "stations": 89
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2023,
+   "rows": 31280,
+   "null_values": 3557,
+   "stations": 89
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2024,
+   "rows": 27966,
+   "null_values": 411,
+   "stations": 79
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2025,
+   "rows": 27534,
+   "null_values": 736,
+   "stations": 78
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2016,
+   "rows": 95226,
+   "null_values": 1513,
+   "stations": 269
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2017,
+   "rows": 94957,
+   "null_values": 3251,
+   "stations": 269
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2018,
+   "rows": 93898,
+   "null_values": 2275,
+   "stations": 266
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2019,
+   "rows": 94957,
+   "null_values": 1688,
+   "stations": 269
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2020,
+   "rows": 97003,
+   "null_values": 2979,
+   "stations": 275
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2021,
+   "rows": 97586,
+   "null_values": 1828,
+   "stations": 279
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2022,
+   "rows": 97718,
+   "null_values": 2304,
+   "stations": 282
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2023,
+   "rows": 100133,
+   "null_values": 2255,
+   "stations": 284
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2024,
+   "rows": 100088,
+   "null_values": 2365,
+   "stations": 284
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2025,
+   "rows": 100928,
+   "null_values": 2891,
+   "stations": 286
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 48498,
+   "null_values": 663,
+   "stations": 137
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 45537,
+   "null_values": 1230,
+   "stations": 129
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 44125,
+   "null_values": 3902,
+   "stations": 125
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 41057,
+   "null_values": 3109,
+   "stations": 117
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 40271,
+   "null_values": 2302,
+   "stations": 115
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 38950,
+   "null_values": 1767,
+   "stations": 113
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 38634,
+   "null_values": 1665,
+   "stations": 113
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 37520,
+   "null_values": 4081,
+   "stations": 111
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 34339,
+   "null_values": 2356,
+   "stations": 98
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 31786,
+   "null_values": 2627,
+   "stations": 94
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 50976,
+   "null_values": 1814,
+   "stations": 144
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 55774,
+   "null_values": 2237,
+   "stations": 158
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 59657,
+   "null_values": 2321,
+   "stations": 169
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 76954,
+   "null_values": 2425,
+   "stations": 218
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 80004,
+   "null_values": 2472,
+   "stations": 226
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 95663,
+   "null_values": 5842,
+   "stations": 271
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 100986,
+   "null_values": 3551,
+   "stations": 287
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 109664,
+   "null_values": 5666,
+   "stations": 311
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 118682,
+   "null_values": 4520,
+   "stations": 339
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 122926,
+   "null_values": 3335,
+   "stations": 355
+  }
+ ],
+ "bronze_no2_hourly_by_year": [
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2016,
+   "rows": 3437232,
+   "null_values": 84903,
+   "stations": 404
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2017,
+   "rows": 3495408,
+   "null_values": 117723,
+   "stations": 412
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2018,
+   "rows": 3469956,
+   "null_values": 89522,
+   "stations": 409
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2019,
+   "rows": 3495812,
+   "null_values": 91269,
+   "stations": 413
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2020,
+   "rows": 3466592,
+   "null_values": 108235,
+   "stations": 416
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2021,
+   "rows": 3492466,
+   "null_values": 98362,
+   "stations": 416
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2022,
+   "rows": 3484839,
+   "null_values": 110874,
+   "stations": 415
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2023,
+   "rows": 3493205,
+   "null_values": 86519,
+   "stations": 413
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2024,
+   "rows": 3487375,
+   "null_values": 98442,
+   "stations": 415
+  },
+  {
+   "component_id": 5,
+   "scope_id": 2,
+   "year": 2025,
+   "rows": 3461751,
+   "null_values": 107567,
+   "stations": 411
+  }
+ ],
+ "silver_by_component_year": [
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 133010
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 133340
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 133067
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 133984
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 131700
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 132651
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 132768
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 134186
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 133280
+  },
+  {
+   "component_id": 1,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 132797
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2016,
+   "rows": 33971
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2017,
+   "rows": 32243
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2018,
+   "rows": 30225
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2019,
+   "rows": 30946
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2020,
+   "rows": 30421
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2021,
+   "rows": 30194
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2022,
+   "rows": 30321
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2023,
+   "rows": 27723
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2024,
+   "rows": 27555
+  },
+  {
+   "component_id": 2,
+   "scope_id": 5,
+   "year": 2025,
+   "rows": 26798
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2016,
+   "rows": 93713
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2017,
+   "rows": 91706
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2018,
+   "rows": 91623
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2019,
+   "rows": 93269
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2020,
+   "rows": 94024
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2021,
+   "rows": 95758
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2022,
+   "rows": 95414
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2023,
+   "rows": 97878
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2024,
+   "rows": 97723
+  },
+  {
+   "component_id": 3,
+   "scope_id": 5,
+   "year": 2025,
+   "rows": 98037
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 47835
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 44307
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 40223
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 37948
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 37969
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 37183
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 36969
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 33439
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 31983
+  },
+  {
+   "component_id": 4,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 29159
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2016,
+   "rows": 49162
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2017,
+   "rows": 53537
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2018,
+   "rows": 57336
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2019,
+   "rows": 74529
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2020,
+   "rows": 77532
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2021,
+   "rows": 89821
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2022,
+   "rows": 97435
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2023,
+   "rows": 103998
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2024,
+   "rows": 114162
+  },
+  {
+   "component_id": 9,
+   "scope_id": 1,
+   "year": 2025,
+   "rows": 119591
+  }
+ ],
+ "gold_by_component_year": [
+  {
+   "component_id": 1,
+   "year": 2016,
+   "rows": 133010
+  },
+  {
+   "component_id": 1,
+   "year": 2017,
+   "rows": 133340
+  },
+  {
+   "component_id": 1,
+   "year": 2018,
+   "rows": 133067
+  },
+  {
+   "component_id": 1,
+   "year": 2019,
+   "rows": 133984
+  },
+  {
+   "component_id": 1,
+   "year": 2020,
+   "rows": 131700
+  },
+  {
+   "component_id": 1,
+   "year": 2021,
+   "rows": 132651
+  },
+  {
+   "component_id": 1,
+   "year": 2022,
+   "rows": 132768
+  },
+  {
+   "component_id": 1,
+   "year": 2023,
+   "rows": 134186
+  },
+  {
+   "component_id": 1,
+   "year": 2024,
+   "rows": 133280
+  },
+  {
+   "component_id": 1,
+   "year": 2025,
+   "rows": 132797
+  },
+  {
+   "component_id": 4,
+   "year": 2016,
+   "rows": 47835
+  },
+  {
+   "component_id": 4,
+   "year": 2017,
+   "rows": 44307
+  },
+  {
+   "component_id": 4,
+   "year": 2018,
+   "rows": 40223
+  },
+  {
+   "component_id": 4,
+   "year": 2019,
+   "rows": 37948
+  },
+  {
+   "component_id": 4,
+   "year": 2020,
+   "rows": 37969
+  },
+  {
+   "component_id": 4,
+   "year": 2021,
+   "rows": 37183
+  },
+  {
+   "component_id": 4,
+   "year": 2022,
+   "rows": 36969
+  },
+  {
+   "component_id": 4,
+   "year": 2023,
+   "rows": 33439
+  },
+  {
+   "component_id": 4,
+   "year": 2024,
+   "rows": 31983
+  },
+  {
+   "component_id": 4,
+   "year": 2025,
+   "rows": 29159
+  },
+  {
+   "component_id": 5,
+   "year": 2016,
+   "rows": 141146
+  },
+  {
+   "component_id": 5,
+   "year": 2017,
+   "rows": 142000
+  },
+  {
+   "component_id": 5,
+   "year": 2018,
+   "rows": 142149
+  },
+  {
+   "component_id": 5,
+   "year": 2019,
+   "rows": 143122
+  },
+  {
+   "component_id": 5,
+   "year": 2020,
+   "rows": 141166
+  },
+  {
+   "component_id": 5,
+   "year": 2021,
+   "rows": 142733
+  },
+  {
+   "component_id": 5,
+   "year": 2022,
+   "rows": 141751
+  },
+  {
+   "component_id": 5,
+   "year": 2023,
+   "rows": 143290
+  },
+  {
+   "component_id": 5,
+   "year": 2024,
+   "rows": 142617
+  },
+  {
+   "component_id": 5,
+   "year": 2025,
+   "rows": 141423
+  },
+  {
+   "component_id": 9,
+   "year": 2016,
+   "rows": 49162
+  },
+  {
+   "component_id": 9,
+   "year": 2017,
+   "rows": 53537
+  },
+  {
+   "component_id": 9,
+   "year": 2018,
+   "rows": 57336
+  },
+  {
+   "component_id": 9,
+   "year": 2019,
+   "rows": 74529
+  },
+  {
+   "component_id": 9,
+   "year": 2020,
+   "rows": 77532
+  },
+  {
+   "component_id": 9,
+   "year": 2021,
+   "rows": 89821
+  },
+  {
+   "component_id": 9,
+   "year": 2022,
+   "rows": 97435
+  },
+  {
+   "component_id": 9,
+   "year": 2023,
+   "rows": 103998
+  },
+  {
+   "component_id": 9,
+   "year": 2024,
+   "rows": 114162
+  },
+  {
+   "component_id": 9,
+   "year": 2025,
+   "rows": 119591
+  }
+ ],
+ "gold_8h_by_component_year": [
+  {
+   "component_id": 2,
+   "year": 2016,
+   "rows": 33971
+  },
+  {
+   "component_id": 2,
+   "year": 2017,
+   "rows": 32243
+  },
+  {
+   "component_id": 2,
+   "year": 2018,
+   "rows": 30225
+  },
+  {
+   "component_id": 2,
+   "year": 2019,
+   "rows": 30946
+  },
+  {
+   "component_id": 2,
+   "year": 2020,
+   "rows": 30421
+  },
+  {
+   "component_id": 2,
+   "year": 2021,
+   "rows": 30194
+  },
+  {
+   "component_id": 2,
+   "year": 2022,
+   "rows": 30321
+  },
+  {
+   "component_id": 2,
+   "year": 2023,
+   "rows": 27723
+  },
+  {
+   "component_id": 2,
+   "year": 2024,
+   "rows": 27555
+  },
+  {
+   "component_id": 2,
+   "year": 2025,
+   "rows": 26798
+  },
+  {
+   "component_id": 3,
+   "year": 2016,
+   "rows": 93713
+  },
+  {
+   "component_id": 3,
+   "year": 2017,
+   "rows": 91706
+  },
+  {
+   "component_id": 3,
+   "year": 2018,
+   "rows": 91623
+  },
+  {
+   "component_id": 3,
+   "year": 2019,
+   "rows": 93269
+  },
+  {
+   "component_id": 3,
+   "year": 2020,
+   "rows": 94024
+  },
+  {
+   "component_id": 3,
+   "year": 2021,
+   "rows": 95758
+  },
+  {
+   "component_id": 3,
+   "year": 2022,
+   "rows": 95414
+  },
+  {
+   "component_id": 3,
+   "year": 2023,
+   "rows": 97878
+  },
+  {
+   "component_id": 3,
+   "year": 2024,
+   "rows": 97723
+  },
+  {
+   "component_id": 3,
+   "year": 2025,
+   "rows": 98037
+  }
+ ],
+ "silver_coverage": {
+  "min_date": "2016-01-02",
+  "max_date": "2025-12-31",
+  "distinct_dates": 3533,
+  "distinct_stations": 512
+ }
+}

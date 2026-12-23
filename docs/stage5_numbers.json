@@ -1,0 +1,471 @@
+{
+ "counts": {
+  "fact_daily": 3966298,
+  "fact_8h": 1249542,
+  "dim_station": 2404,
+  "dim_date": 3652,
+  "stations_daily": 512,
+  "stations_8h": 374,
+  "stations_any": 524,
+  "date_min": "20160102",
+  "date_max": "20251231",
+  "fact_total": 5215840
+ },
+ "exports": {
+  "dim_station": 2404,
+  "dim_component": 12,
+  "dim_date": 3652,
+  "fact_station_annual": 15250,
+  "fact_land_monthly": 24824,
+  "fact_daily_national": 21197
+ },
+ "annual_mean": {
+  "PM10_2016": 17.86,
+  "PM10_2025": 14.68,
+  "NO2_2016": 25.04,
+  "NO2_2025": 15.2,
+  "PM2_2016": 12.54,
+  "PM2_2025": 9.08,
+  "O3_2016": 65.6,
+  "O3_2025": 70.21
+ },
+ "no2_breaches_by_year": [
+  [
+   2016,
+   65
+  ],
+  [
+   2017,
+   54
+  ],
+  [
+   2018,
+   49
+  ],
+  [
+   2019,
+   28
+  ],
+  [
+   2020,
+   3
+  ],
+  [
+   2021,
+   2
+  ],
+  [
+   2022,
+   2
+  ],
+  [
+   2023,
+   1
+  ]
+ ],
+ "no2_breaches_total": 204,
+ "pm10_breach_station_years": [
+  [
+   "Stuttgart Am Neckartor",
+   2016,
+   60
+  ],
+  [
+   "Stuttgart Am Neckartor",
+   2017,
+   43
+  ]
+ ],
+ "worst_no2": [
+  "Stuttgart Am Neckartor",
+  2016,
+  81.9,
+  354
+ ],
+ "top_pm10_2025_min300": [
+  [
+   "Essen Gladbecker Straße",
+   "North Rhine-Westphalia",
+   25.2,
+   351,
+   21
+  ],
+  [
+   "Duisburg Kiebitzmühlenstraße",
+   "North Rhine-Westphalia",
+   22.4,
+   350,
+   7
+  ],
+  [
+   "Berlin Mariendorfer Damm 148",
+   "Berlin",
+   22.2,
+   353,
+   11
+  ],
+  [
+   "Ludwigshafen-Mundenheim",
+   "Rhineland-Palatinate",
+   22.0,
+   327,
+   14
+  ],
+  [
+   "Berlin Leipziger Straße (MC)",
+   "Berlin",
+   22.0,
+   353,
+   13
+  ],
+  [
+   "Halle/Paracelsusstr.",
+   "Saxony-Anhalt",
+   21.6,
+   351,
+   11
+  ],
+  [
+   "Berlin Frankfurter Allee",
+   "Berlin",
+   21.3,
+   348,
+   8
+  ],
+  [
+   "Krefeld (Hafen)",
+   "North Rhine-Westphalia",
+   21.2,
+   352,
+   16
+  ],
+  [
+   "Kassel Fünffensterstraße",
+   "Hesse",
+   21.1,
+   353,
+   5
+  ],
+  [
+   "Ludwigshafen-Heinigstraße",
+   "Rhineland-Palatinate",
+   21.0,
+   320,
+   6
+  ]
+ ],
+ "land_pm10_2025": [
+  [
+   "Berlin",
+   18.0,
+   12,
+   4212
+  ],
+  [
+   "Hamburg",
+   16.1,
+   10,
+   3513
+  ],
+  [
+   "North Rhine-Westphalia",
+   15.9,
+   67,
+   23097
+  ],
+  [
+   "Bremen",
+   15.9,
+   9,
+   2885
+  ],
+  [
+   "Brandenburg",
+   15.3,
+   27,
+   8954
+  ],
+  [
+   "Rhineland-Palatinate",
+   15.1,
+   23,
+   7197
+  ],
+  [
+   "Saxony-Anhalt",
+   15.1,
+   24,
+   8349
+  ],
+  [
+   "Lower Saxony",
+   14.5,
+   28,
+   9809
+  ],
+  [
+   "Hesse",
+   14.3,
+   33,
+   11445
+  ],
+  [
+   "Thuringia",
+   14.2,
+   20,
+   6872
+  ],
+  [
+   "Bavaria",
+   14.0,
+   31,
+   10401
+  ],
+  [
+   "Mecklenburg-West Pomerania",
+   13.9,
+   17,
+   5648
+  ],
+  [
+   "Saarland",
+   13.7,
+   8,
+   2796
+  ],
+  [
+   "Baden-Württemberg",
+   13.6,
+   41,
+   13700
+  ],
+  [
+   "Saxony",
+   13.6,
+   23,
+   8028
+  ],
+  [
+   "Schleswig-Holstein",
+   13.2,
+   10,
+   3450
+  ],
+  [
+   "UBA",
+   9.6,
+   7,
+   2441
+  ]
+ ],
+ "lockdown": [
+  [
+   "NO2",
+   "background",
+   2019,
+   13.4
+  ],
+  [
+   "NO2",
+   "background",
+   2020,
+   12.0
+  ],
+  [
+   "NO2",
+   "background",
+   2021,
+   11.7
+  ],
+  [
+   "NO2",
+   "industry",
+   2019,
+   16.3
+  ],
+  [
+   "NO2",
+   "industry",
+   2020,
+   14.9
+  ],
+  [
+   "NO2",
+   "industry",
+   2021,
+   14.6
+  ],
+  [
+   "NO2",
+   "traffic",
+   2019,
+   31.7
+  ],
+  [
+   "NO2",
+   "traffic",
+   2020,
+   26.3
+  ],
+  [
+   "NO2",
+   "traffic",
+   2021,
+   25.8
+  ],
+  [
+   "PM10",
+   "background",
+   2019,
+   14.7
+  ],
+  [
+   "PM10",
+   "background",
+   2020,
+   14.5
+  ],
+  [
+   "PM10",
+   "background",
+   2021,
+   12.3
+  ],
+  [
+   "PM10",
+   "industry",
+   2019,
+   19.0
+  ],
+  [
+   "PM10",
+   "industry",
+   2020,
+   18.5
+  ],
+  [
+   "PM10",
+   "industry",
+   2021,
+   16.9
+  ],
+  [
+   "PM10",
+   "traffic",
+   2019,
+   19.2
+  ],
+  [
+   "PM10",
+   "traffic",
+   2020,
+   18.1
+  ],
+  [
+   "PM10",
+   "traffic",
+   2021,
+   16.8
+  ]
+ ],
+ "ozone_summer_2018": [
+  [
+   "rural",
+   105.7,
+   201.0,
+   84
+  ],
+  [
+   "suburban",
+   105.5,
+   210.0,
+   80
+  ],
+  [
+   "urban",
+   101.1,
+   211.0,
+   100
+  ]
+ ],
+ "worst_day_pm10": [
+  20210225,
+  67.4,
+  306,
+  377
+ ],
+ "coverage_pm2": [
+  [
+   2016,
+   144
+  ],
+  [
+   2017,
+   158
+  ],
+  [
+   2018,
+   169
+  ],
+  [
+   2019,
+   218
+  ],
+  [
+   2020,
+   226
+  ],
+  [
+   2021,
+   271
+  ],
+  [
+   2022,
+   286
+  ],
+  [
+   2023,
+   311
+  ],
+  [
+   2024,
+   339
+  ],
+  [
+   2025,
+   354
+  ]
+ ],
+ "improvers_pm10": [
+  [
+   "Stuttgart Am Neckartor",
+   37.3,
+   20.6,
+   -16.6
+  ],
+  [
+   "Reutlingen Lederstraße-Ost",
+   27.5,
+   16.7,
+   -10.8
+  ],
+  [
+   "Köln Clevischer Ring",
+   26.5,
+   16.1,
+   -10.4
+  ],
+  [
+   "Hagen Graf-von-Galen-Ring",
+   26.3,
+   16.8,
+   -9.5
+  ],
+  [
+   "Leipzig Lützner Str.",
+   27.1,
+   17.7,
+   -9.4
+  ]
+ ]
+}

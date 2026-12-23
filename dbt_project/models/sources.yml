@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: warehouse
+    description: Gold star schema and Silver table built by sql/transforms (src/transform.py).
+    schema: gold
+    tables:
+      - name: fact_measurements
+        description: One row per station, component and day.
+        columns:
+          - name: station_key
+            tests: [not_null]
+          - name: value
+            tests: [not_null]
+      - name: dim_station
+      - name: dim_component
+      - name: dim_date
+  - name: silver_layer
+    schema: silver
+    tables:
+      - name: measurements
+        description: Cleaned, typed daily measurements before star schema modelling.

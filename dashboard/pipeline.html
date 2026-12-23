@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Germany Air Quality: Pipeline</title>
+<meta name="description" content="Medallion pipeline, Airflow DAG and dbt lineage behind the Germany Air Quality dashboard by Rashed Rana. Python, SQL, DuckDB, PostgreSQL, dbt, Apache Airflow and PySpark on UBA Luftdaten.">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1c2733; --muted:#68727e; --border:#e3e7ec;
+  --accent:#1d4ed8; --accent2:#0e7490; --good:#059669; --warm:#d97706;
+  --shadow:0 6px 22px rgba(20,40,70,.08); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 46px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{font-size:25px;line-height:1.2}
+h1 .thin{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-top:4px;max-width:760px;line-height:1.5}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--card);padding:7px 12px;border-radius:999px;color:var(--ink);text-decoration:none}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.links a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.panel h3{font-size:13px;letter-spacing:1.1px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;line-height:1.45}
+.lead{font-size:14.5px;line-height:1.65;margin-bottom:14px}
+.lead b{color:var(--accent)}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.svgb{fill:#ffffff;stroke:#e3e7ec}
+.svgf{fill:#e8effc;stroke:#1d4ed8;stroke-width:1.5}
+.svgg{fill:#e6f6f0;stroke:#059669;stroke-width:1.5}
+.svgw{fill:#fdf3e3;stroke:#d97706;stroke-width:1.5}
+.svgl{stroke:#1d4ed8;stroke-width:1.5;opacity:.6;fill:none}
+.svgt{fill:#1c2733;font-weight:600}
+.svgs{fill:#68727e}
+.caption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+.scrollx{overflow-x:auto}
+table.dict{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+.dict th{text-align:left;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border)}
+.dict td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55}
+.dict tr:last-child td{border-bottom:none}
+.dict td.t{font-weight:700;white-space:nowrap}
+.dict td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ul.clean{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7}
+ul.clean li{margin-bottom:7px}
+code{font-size:12.5px;background:#eef1f4;border-radius:4px;padding:1px 5px}
+pre{background:#101826;color:#dbe7fb;border-radius:10px;padding:14px;font-size:12.5px;line-height:1.65;overflow-x:auto}
+footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px}
+footer a{color:var(--accent)}
+@media (max-width:860px){ .cols{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Germany Air Quality <span class="thin">Pipeline</span></h1>
+      <div class="sub">The medallion flow, the Airflow DAG and the dbt lineage behind the dashboard. Data engineering is the product here. The dashboard is the proof that the pipeline delivers analysis ready data.</div>
+    </div>
+    <nav class="links">
+      <a href="index.html">Dashboard</a>
+      <a href="model.html">Data Model</a>
+      <a href="pipeline.html" class="on">Pipeline</a>
+      <a href="https://github.com/rashedrana/germany-air-quality-data-engineering">GitHub repo</a>
+    <a href="https://luftdaten.umweltbundesamt.de">UBA Luftdaten</a>
+    </nav>
+  </header>
+
+  <p class="lead">One pipeline, every layer as versioned files: Python ingestion from the UBA Luftdaten API, <b>Bronze to Silver to Gold</b> transforms written as SQL, a Gold star schema in <b>DuckDB</b> ported to <b>PostgreSQL</b> and tested on a real server, <b>dbt</b> models with tests, an <b>Apache Airflow</b> DAG run for real with all 6 tasks green, and a <b>PySpark</b> aggregation job reconciled against SQL. Final Gold: <b>5,215,840 fact rows</b> from 512 daily reporting stations, 2016 to 2025.</p>
+
+  <section class="panel">
+    <h3>Medallion flow</h3>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Medallion flow from the UBA API through Bronze, Silver and Gold to dbt, Spark, SQL analytics and the dashboard">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+      <line class="svgl" x1="150" y1="80" x2="195" y2="80" marker-end="url(#arr)"/>
+      <line class="svgl" x1="345" y1="80" x2="390" y2="80" marker-end="url(#arr)"/>
+      <line class="svgl" x1="540" y1="80" x2="585" y2="80" marker-end="url(#arr)"/>
+      <line class="svgl" x1="735" y1="80" x2="780" y2="80" marker-end="url(#arr)"/>
+      <rect class="svgb" x="10" y="45" width="140" height="70" rx="9"/>
+      <text class="svgt" x="80" y="74" text-anchor="middle" font-size="12.5">UBA Luftdaten API</text>
+      <text class="svgs" x="80" y="92" text-anchor="middle" font-size="10.5">REST, JSON, no key</text>
+      <rect class="svgw" x="200" y="45" width="140" height="70" rx="9"/>
+      <text class="svgt" x="270" y="70" text-anchor="middle" font-size="12.5">BRONZE</text>
+      <text class="svgs" x="270" y="88" text-anchor="middle" font-size="10.5">raw parquet chunks</text>
+      <text class="svgs" x="270" y="103" text-anchor="middle" font-size="10.5">38.7 million rows pulled</text>
+      <rect class="svgb" x="395" y="45" width="140" height="70" rx="9"/>
+      <text class="svgt" x="465" y="70" text-anchor="middle" font-size="12.5">SILVER</text>
+      <text class="svgs" x="465" y="88" text-anchor="middle" font-size="10.5">cleaned and typed, SQL</text>
+      <text class="svgs" x="465" y="103" text-anchor="middle" font-size="10.5">3,794,443 measurements</text>
+      <rect class="svgf" x="590" y="45" width="140" height="70" rx="9"/>
+      <text class="svgt" x="660" y="70" text-anchor="middle" font-size="12.5">GOLD</text>
+      <text class="svgs" x="660" y="88" text-anchor="middle" font-size="10.5">star schema warehouse</text>
+      <text class="svgs" x="660" y="103" text-anchor="middle" font-size="10.5">5,215,840 fact rows</text>
+      <rect class="svgg" x="785" y="45" width="205" height="70" rx="9"/>
+      <text class="svgt" x="887" y="70" text-anchor="middle" font-size="12.5">Dashboard and Power BI</text>
+      <text class="svgs" x="887" y="88" text-anchor="middle" font-size="10.5">20 questions, slicers,</text>
+      <text class="svgs" x="887" y="103" text-anchor="middle" font-size="10.5">DAX measures, Excel KPIs</text>
+      <line class="svgl" x1="660" y1="115" x2="260" y2="195" marker-end="url(#arr)"/>
+      <line class="svgl" x1="660" y1="115" x2="500" y2="195" marker-end="url(#arr)"/>
+      <line class="svgl" x1="660" y1="115" x2="740" y2="195" marker-end="url(#arr)"/>
+      <rect class="svgb" x="130" y="200" width="260" height="60" rx="9"/>
+      <text class="svgt" x="260" y="226" text-anchor="middle" font-size="12.5">dbt models and tests</text>
+      <text class="svgs" x="260" y="244" text-anchor="middle" font-size="10.5">3 models, 7 tests, lineage docs</text>
+      <rect class="svgb" x="410" y="200" width="180" height="60" rx="9"/>
+      <text class="svgt" x="500" y="226" text-anchor="middle" font-size="12.5">PySpark aggregates</text>
+      <text class="svgs" x="500" y="244" text-anchor="middle" font-size="10.5">5,148 monthly rows, reconciled</text>
+      <rect class="svgb" x="610" y="200" width="260" height="60" rx="9"/>
+      <text class="svgt" x="740" y="226" text-anchor="middle" font-size="12.5">SQL analytics bank</text>
+      <text class="svgs" x="740" y="244" text-anchor="middle" font-size="10.5">22 queries, CTEs, window functions</text>
+    </svg>
+    <div class="caption">Bronze: 3,914,052 daily and 8 hour rows in 960 monthly chunks plus 34,784,636 hourly NO2 rows in 120 chunks, every chunk checkpointed in a manifest, zero failed chunks. Silver adds 1,421,397 NO2 daily means derived from the hourly scope. Gold splits daily means (3,966,298) from maximum 8 hour means (1,249,542) because they are different regulatory products. A watermark table lets monthly runs pull only new months.</div>
+  </section>
+
+  <section class="panel">
+    <h3>Airflow DAG, recorded run</h3>
+    <pre>ingest_metadata &gt;&gt; backfill_bronze &gt;&gt; build_warehouse_sql &gt;&gt; dbt_run &gt;&gt; dbt_test &gt;&gt; spark_gold_aggregates</pre>
+    <div class="scrollx" style="margin-top:12px">
+    <table class="dict">
+      <tr><th>Task</th><th>Duration</th><th>Result in the recorded run, 15 December 2026</th></tr>
+      <tr><td class="t">ingest_metadata</td><td class="n">12.8 s</td><td>Live UBA API metadata refresh into Bronze.</td></tr>
+      <tr><td class="t">backfill_bronze</td><td class="n">2.0 s</td><td>0 new chunks, 840 skipped as done, 0 failed. Manifest total 3,914,052 Bronze rows.</td></tr>
+      <tr><td class="t">build_warehouse_sql</td><td class="n">120.1 s</td><td>Full Bronze to Silver to Gold rebuild from the SQL transform files.</td></tr>
+      <tr><td class="t">dbt_run</td><td class="n">12.0 s</td><td>3 models pass on the full warehouse.</td></tr>
+      <tr><td class="t">dbt_test</td><td class="n">6.4 s</td><td>7 tests pass, 0 warnings, 0 errors.</td></tr>
+      <tr><td class="t">spark_gold_aggregates</td><td class="n">56.4 s</td><td>5,148 monthly aggregate rows written by PySpark local mode.</td></tr>
+    </table>
+    </div>
+    <div class="caption" style="text-align:left">Standalone Apache Airflow 2.10.5 with a real scheduler, run manual__2026-12-15T10:05:57+00:00, state success, all 6 tasks green. The webserver also ran standalone and answered its health endpoint with HTTP 200. Warehouse counts after the DAG rebuild are identical to the verified build: 5,215,840 Gold fact rows. Docker Compose packages PostgreSQL 16 plus Airflow and is YAML validated only, honestly: the build machine has no Docker, so the stack was not started there. The standalone run proves the same DAG without it.</div>
+  </section>
+
+  <div class="cols">
+    <section class="panel">
+      <h3>dbt lineage</h3>
+      <svg viewBox="0 0 560 240" role="img" aria-label="dbt lineage from warehouse sources through the staging model to two reporting marts">
+        <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+        <line class="svgl" x1="170" y1="60" x2="225" y2="105" marker-end="url(#arr2)"/>
+        <line class="svgl" x1="340" y1="105" x2="405" y2="60" marker-end="url(#arr2)"/>
+        <line class="svgl" x1="340" y1="125" x2="405" y2="170" marker-end="url(#arr2)"/>
+        <rect class="svgb" x="10" y="25" width="160" height="70" rx="9"/>
+        <text class="svgt" x="90" y="52" text-anchor="middle" font-size="12">sources</text>
+        <text class="svgs" x="90" y="70" text-anchor="middle" font-size="10.5">gold facts and dims,</text>
+        <text class="svgs" x="90" y="85" text-anchor="middle" font-size="10.5">silver measurements</text>
+        <rect class="svgf" x="225" y="85" width="130" height="60" rx="9"/>
+        <text class="svgt" x="290" y="110" text-anchor="middle" font-size="12">stg_measurements</text>
+        <text class="svgs" x="290" y="128" text-anchor="middle" font-size="10.5">staging view</text>
+        <rect class="svgg" x="410" y="25" width="140" height="60" rx="9"/>
+        <text class="svgt" x="480" y="50" text-anchor="middle" font-size="12">mart_land_monthly</text>
+        <text class="svgs" x="480" y="68" text-anchor="middle" font-size="10.5">7,871 rows</text>
+        <rect class="svgg" x="410" y="145" width="140" height="60" rx="9"/>
+        <text class="svgt" x="480" y="170" text-anchor="middle" font-size="12">mart_station_annual</text>
+        <text class="svgs" x="480" y="188" text-anchor="middle" font-size="10.5">11,600 rows</text>
+      </svg>
+      <div class="caption">dbt rebuilds the reporting marts as tested SQL on the same warehouse, so hand written SQL and dbt SQL sit side by side. dbt run: 3 models pass. dbt test: 7 tests pass. Lineage docs are generated with dbt docs.</div>
+    </section>
+    <section class="panel">
+      <h3>Verification, layer by layer</h3>
+      <ul class="clean">
+        <li><b>Reconciliation:</b> 110 checks from Bronze to Silver to Gold, per component and year, 0 mismatches. A full rebuild reproduces every total exactly, so the warehouse is deterministic from Bronze.</li>
+        <li><b>SQL analytics bank:</b> all 22 queries return rows on the full warehouse, including CTEs, RANK, LAG, rolling averages, exceedance counting, correlation and percentiles.</li>
+        <li><b>PostgreSQL port:</b> the DuckDB transforms ported to PostgreSQL and tested on a real PostgreSQL 16 server. Every count and headline value identical.</li>
+        <li><b>Spark reconciliation:</b> PySpark, the pandas fallback and the same aggregate in SQL produce identical keys, identical measurement counts (3,794,443) and identical exceedance counts (744,592), means within 0.01.</li>
+        <li><b>Tests:</b> pytest 9 passed, dbt test 7 passed. Dashboard aggregates are rebuilt from the warehouse by a script that asserts the 5,215,840 total before writing anything.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h3>SQL at every layer</h3>
+    <div class="scrollx">
+    <table class="dict">
+      <tr><th>Layer</th><th>Where it lives</th><th>What it shows</th></tr>
+      <tr><td class="t">Transforms</td><td><code>sql/transforms/</code></td><td>The complete Bronze to Silver to Gold logic as SQL files: type casting, null handling, de-duplication with QUALIFY, dimension builds, calendar generation, fact key resolution, incremental merge and data quality checks.</td></tr>
+      <tr><td class="t">Analytics bank</td><td><code>sql/analytics/</code>, combined in <code>sql/queries.sql</code></td><td>22 pure SQL queries on the Gold star schema. Each dashboard question maps to a query in the bank, and the map is written at the top of queries.sql.</td></tr>
+      <tr><td class="t">dbt models</td><td><code>dbt_project/</code></td><td>Sources, a staging model and two reporting marts with schema tests, so the project shows hand written SQL and dbt SQL on the same warehouse.</td></tr>
+      <tr><td class="t">PostgreSQL port</td><td><code>postgres/transforms/</code></td><td>The same transforms in PostgreSQL dialect, tested on a real server with identical results.</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <footer>
+    Built by Rashed Rana. See the <a href="index.html">dashboard</a> for the 20 questions and the <a href="model.html">Data Model page</a> for the star schema and cleaning rules. Source: Umweltbundesamt, https://www.umweltbundesamt.de/daten/luft/luftdaten
+  </footer>
+</div>
+</body>
+</html>

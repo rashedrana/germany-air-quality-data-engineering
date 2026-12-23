@@ -1,0 +1,18 @@
+{
+  "metadata_rows": {
+    "stations": 2404,
+    "components": 12,
+    "scopes": 6,
+    "networks": 17,
+    "stationtypes": 3,
+    "stationsettings": 6
+  },
+  "bronze_measure_rows": 136845,
+  "warehouse_rows": {
+    "silver.measurements": 134186,
+    "gold.dim_station": 2404,
+    "gold.dim_component": 12,
+    "gold.dim_date": 364,
+    "gold.fact_measurements": 134186
+  }
+}

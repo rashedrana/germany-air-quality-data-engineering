@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: mart_station_annual
+    description: Station year KPIs for the Power BI dashboard.
+    columns:
+      - name: station_key
+        tests: [not_null]
+      - name: annual_mean
+        tests: [not_null]
+  - name: mart_land_monthly
+    description: Monthly Land trends for the Power BI dashboard.
+    columns:
+      - name: land
+        tests: [not_null]
+      - name: monthly_mean
+        tests: [not_null]

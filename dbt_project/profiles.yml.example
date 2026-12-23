@@ -1,0 +1,9 @@
+uba_air_quality:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Point at the warehouse file built by src/transform.py
+      path: ../warehouse/air_quality.duckdb
+      schema: dbt
+      threads: 4

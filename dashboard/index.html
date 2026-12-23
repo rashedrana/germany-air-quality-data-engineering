@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Germany Air Quality: Station by Station, 2016 to 2025</title>
+<meta name="description" content="Interactive dashboard of official German air quality measurements from the Umweltbundesamt Luftdaten API: 5,215,840 Gold fact rows, 512 daily reporting stations, 2016 to 2025, built on a medallion warehouse with dbt, Airflow and Spark.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1c2733; --muted:#68727e; --border:#e3e7ec;
+  --accent:#1d4ed8; --accent2:#0e7490; --good:#059669; --bad:#dc2626; --warm:#d97706;
+  --shadow:0 6px 22px rgba(20,40,70,.08); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 46px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{font-size:25px;line-height:1.2}
+h1 .thin{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-top:4px;max-width:780px;line-height:1.5}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--card);padding:7px 12px;border-radius:999px;color:var(--ink);text-decoration:none}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.panel h3{font-size:13px;letter-spacing:1.1px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;line-height:1.45}
+.panel h3 .qnum{color:var(--accent)}
+.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:18px}
+.controls label{font-size:11px;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap}
+.cbtn{border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:13px;padding:8px 13px;border-radius:999px;cursor:pointer;font-weight:600}
+.cbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select{width:100%;font-size:14px;padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.kpi .v{font-size:22px;font-weight:800}
+.kpi .u{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .l{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.kpi .d{font-size:11.5px;font-weight:700;margin-top:6px}
+.d.up{color:var(--bad)} .d.dn{color:var(--good)} .d.flat{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chartbox{position:relative;height:300px}
+.chartbox.sm{height:262px}
+.chartbox.tall{height:360px}
+.statline{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.statline b{color:var(--ink)}
+.note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.srcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px;line-height:1.5}
+.srcgrid .k{font-size:11px;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.srcgrid a{color:var(--accent)}
+.caveats{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.6;padding-left:18px}
+.tm{display:flex;flex-wrap:wrap;gap:4px;min-height:262px;align-content:stretch}
+.tm div{border-radius:8px;color:#fff;font-weight:700;display:flex;flex-direction:column;justify-content:center;padding:10px;min-width:130px}
+.tm .t{font-size:13px;line-height:1.3}
+.tm .n{font-size:12px;opacity:.92;font-weight:600;margin-top:3px;line-height:1.4}
+.hmwrap{overflow-x:auto}
+.hm{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px}
+.hm th{font-size:11px;color:var(--muted);font-weight:600;text-align:center;padding:2px}
+.hm th.cn{text-align:left;font-size:12px;color:var(--ink);white-space:nowrap}
+.hm td{border-radius:6px;text-align:center;font-size:11.5px;font-weight:700;padding:6px 2px;color:#17352a}
+table.days{width:100%;border-collapse:collapse;font-size:13px}
+table.days th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--border)}
+table.days td{padding:7px 8px;border-bottom:1px solid var(--border)}
+table.days td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bar-row{display:grid;grid-template-columns:190px 1fr 64px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:7px}
+.bar-row .tr{height:14px;background:#eef1f4;border-radius:4px;overflow:hidden}
+.bar-row .fl{height:100%;border-radius:4px;background:var(--accent2)}
+.bar-row .vl{text-align:right;font-weight:700}
+footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px}
+footer a{color:var(--accent)}
+#err{display:none;border:1px solid var(--bad);color:var(--bad);border-radius:var(--radius);padding:14px;margin-bottom:14px;font-size:13px;background:#fff5f5}
+@media (max-width:980px){
+  .srcgrid{grid-template-columns:repeat(2,1fr)} .kpis{grid-template-columns:repeat(3,1fr)}
+  .controls,.grid2,.grid2b{grid-template-columns:1fr}
+}
+@media (max-width:560px){ .kpis{grid-template-columns:repeat(2,1fr)} .bar-row{grid-template-columns:120px 1fr 54px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Germany Air Quality <span class="thin">station by station, 2016 to 2025</span></h1>
+    <p class="sub">Official measurements from the Umweltbundesamt Luftdaten API, built into a medallion warehouse with a Gold star schema: <b>5,215,840 fact rows</b>, 512 stations reporting daily values, 524 in either scope. Every number on this page is computed in your browser from the verified warehouse aggregates in <b>data.json</b>.</p>
+  </div>
+  <nav class="links">
+    <a href="model.html">Data Model page</a>
+    <a href="pipeline.html">Pipeline page</a>
+    <a href="https://github.com/rashedrana/germany-air-quality-data-engineering">GitHub repo</a>
+    <a href="https://luftdaten.umweltbundesamt.de">UBA Luftdaten</a>
+  </nav>
+</header>
+
+<div id="err"></div>
+
+<section class="panel" aria-label="Slicers">
+  <div class="controls">
+    <div>
+      <label>Year</label>
+      <div class="btnrow" id="yearBtns"></div>
+    </div>
+    <div>
+      <label for="landSel">Land</label>
+      <select id="landSel"></select>
+    </div>
+    <div>
+      <label for="typeSel">Station type</label>
+      <select id="typeSel"></select>
+    </div>
+    <div>
+      <label>Component</label>
+      <div class="btnrow" id="compBtns"></div>
+    </div>
+  </div>
+  <p class="note" id="scopeNote"></p>
+</section>
+
+<section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+<section class="panel">
+  <h3><span class="qnum">Q1</span> Is German air actually getting cleaner? Annual mean by station type</h3>
+  <div class="chartbox tall"><canvas id="cTrend"></canvas></div>
+  <p class="statline" id="sTrend"></p>
+</section>
+
+<div class="grid2">
+  <section class="panel">
+    <h3><span class="qnum">Q2</span> Which stations breach the NO2 annual limit of 40, and when did the list empty?</h3>
+    <div class="chartbox"><canvas id="cBreaches"></canvas></div>
+    <p class="statline" id="sBreaches"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q3</span> PM10 exceedance days by Land in the selected year</h3>
+    <div class="chartbox"><canvas id="cExceedLand"></canvas></div>
+    <p class="statline" id="sExceedLand"></p>
+  </section>
+</div>
+
+<div class="grid2b">
+  <section class="panel">
+    <h3><span class="qnum">Q4</span> The 10 worst stations in the selected year, minimum 300 reported days</h3>
+    <div class="chartbox tall"><canvas id="cTop10"></canvas></div>
+    <p class="statline" id="sTop10"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q5</span> How much worse is roadside air than background air?</h3>
+    <div class="chartbox tall"><canvas id="cTypeGap"></canvas></div>
+    <p class="statline" id="sTypeGap"></p>
+  </section>
+</div>
+
+<div class="grid2b">
+  <section class="panel">
+    <h3><span class="qnum">Q6</span> Land ranking in the selected year, gap to the cleanest Land</h3>
+    <div class="chartbox tall"><canvas id="cLandRank"></canvas></div>
+    <p class="statline" id="sLandRank"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q7</span> Monthly trend with a 3 month moving average</h3>
+    <div class="chartbox tall"><canvas id="cMonthly"></canvas></div>
+    <p class="statline" id="sMonthly"></p>
+  </section>
+</div>
+
+<section class="panel">
+  <h3><span class="qnum">Q8</span> Seasonality: monthly mean by year, winter against summer</h3>
+  <div class="hmwrap" id="heatmap"></div>
+  <p class="statline" id="sHeat"></p>
+</section>
+
+<div class="grid2b">
+  <section class="panel">
+    <h3><span class="qnum">Q9</span> What did the spring 2020 lockdown do to traffic and background air?</h3>
+    <div class="chartbox"><canvas id="cLockdown"></canvas></div>
+    <p class="statline" id="sLockdown"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q10</span> Weekend effect: weekday mean against weekend mean</h3>
+    <div class="chartbox"><canvas id="cWeekend"></canvas></div>
+    <p class="statline" id="sWeekend"></p>
+  </section>
+</div>
+
+<div class="grid2b">
+  <section class="panel">
+    <h3><span class="qnum">Q11</span> Where are the ozone summer peaks, rural against urban?</h3>
+    <div class="chartbox"><canvas id="cOzone"></canvas></div>
+    <p class="statline" id="sOzone"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q12</span> Station map: annual mean at every reporting station</h3>
+    <div class="chartbox"><canvas id="cMap"></canvas></div>
+    <p class="statline" id="sMap"></p>
+  </section>
+</div>
+
+<div class="grid2b">
+  <section class="panel">
+    <h3><span class="qnum">Q13</span> Distribution by Land: median to 99th percentile range</h3>
+    <div class="chartbox tall"><canvas id="cPercentiles"></canvas></div>
+    <p class="statline" id="sPercentiles"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q14</span> The worst pollution days in the selected year</h3>
+    <div id="worstDays"></div>
+    <p class="statline" id="sWorstDays"></p>
+  </section>
+</div>
+
+<div class="grid2">
+  <section class="panel">
+    <h3><span class="qnum">Q15</span> Exceedance share by Land in the selected year</h3>
+    <div class="tm" id="treemap"></div>
+    <p class="statline" id="sTreemap"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q16</span> How complete is the reporting by Land?</h3>
+    <div id="completeness"></div>
+    <p class="statline" id="sCompleteness"></p>
+  </section>
+</div>
+
+<div class="grid2b">
+  <section class="panel">
+    <h3><span class="qnum">Q17</span> Component coverage: stations reporting per year</h3>
+    <div class="chartbox"><canvas id="cCoverage"></canvas></div>
+    <p class="statline" id="sCoverage"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q18</span> Do traffic and background stations move together month by month?</h3>
+    <div class="chartbox"><canvas id="cCorr"></canvas></div>
+    <p class="statline" id="sCorr"></p>
+  </section>
+</div>
+
+<div class="grid2b">
+  <section class="panel">
+    <h3><span class="qnum">Q19</span> Biggest improvers since 2016, minimum 300 days in both years</h3>
+    <div class="chartbox"><canvas id="cImprovers"></canvas></div>
+    <p class="statline" id="sImprovers"></p>
+  </section>
+  <section class="panel">
+    <h3><span class="qnum">Q20</span> Land change from last year to the selected year</h3>
+    <div class="chartbox"><canvas id="cSlope"></canvas></div>
+    <p class="statline" id="sSlope"></p>
+  </section>
+</div>
+
+<section class="panel" aria-label="Data source">
+  <h3>Data source and definitions</h3>
+  <div class="srcgrid">
+    <div><div class="k">Source</div>Umweltbundesamt (German Federal Environment Agency), Luftdaten API v4 at <a href="https://luftdaten.umweltbundesamt.de">luftdaten.umweltbundesamt.de</a>, official measurements of the 16 Land monitoring networks plus the UBA network. Free access, no API key.</div>
+    <div><div class="k">Coverage</div>2 January 2016 to 31 December 2025. 5,215,840 Gold fact rows: 3,966,298 daily means plus 1,249,542 maximum 8 hour means. 512 stations report daily values, 524 report in either scope, 2,404 stations in the dimension including historic ones.</div>
+    <div><div class="k">Scopes and units</div>PM10, PM2.5 and SO2 are daily means. NO2 daily means are derived from 34.8 million hourly rows because the API publishes no daily mean scope for NO2. O3 and CO are maximum 8 hour means, their regulatory daily product. Units are ug/m3, except CO in mg/m3.</div>
+    <div><div class="k">Reference values</div>NO2 annual limit 40. PM10 daily limit 50 with at most 35 exceedance days per station and year. O3 maximum 8 hour target 120. SO2 daily limit 125. CO maximum 8 hour limit 10 mg/m3. PM2.5 uses the WHO daily guideline 25 as a reference line, not an EU limit.</div>
+  </div>
+  <ul class="caveats">
+    <li>Station rankings require at least 300 reported days in the year. Without that rule, stations reporting a single day top the 2025 PM10 table.</li>
+    <li>The reporting station mix changes over time. PM2.5 coverage grew from 144 stations in 2016 to 354 in 2025, SO2 shrank from 137 to 94, so long run means carry a mix effect next to the real trend.</li>
+    <li>Land comes from the operating network. Berlin, Hamburg and Bremen are city states, so Land and city coincide there. UBA is the federal rural network, shown next to the 16 Laender.</li>
+    <li>The API daily scope has no 1 January row, so each year starts on 2 January in the warehouse. Current year values are provisional until the audited release each June.</li>
+    <li>Missing measurements stay missing. They are never read as zero anywhere on this page.</li>
+  </ul>
+</section>
+
+<footer>
+  Built by Rashed Rana. Pipeline: Python ingestion from the UBA Luftdaten API, Bronze to Silver to Gold medallion warehouse in DuckDB and PostgreSQL, dbt models and tests, Apache Airflow orchestration, PySpark aggregates reconciled against SQL. See the <a href="model.html">Data Model page</a> for the star schema and the <a href="pipeline.html">Pipeline page</a> for the medallion flow, the Airflow DAG and the dbt lineage. Source: Umweltbundesamt, https://www.umweltbundesamt.de/daten/luft/luftdaten
+</footer>
+</div>
+
+<script>
+const COLORS = {accent:"#1d4ed8", accent2:"#0e7490", good:"#059669", bad:"#dc2626", warm:"#d97706", muted:"#68727e", purple:"#7c3aed"};
+const TYPE_COLORS = {traffic:COLORS.bad, background:COLORS.good, industry:COLORS.warm};
+const COMP_COLORS = ["#1d4ed8","#7c3aed","#dc2626","#d97706","#0e7490","#059669"];
+let D = null, charts = {};
+const state = {year:2025, land:"All", type:"All", comp:0};
+const fmt = (v,d=1) => v==null||isNaN(v) ? "no data" : Number(v).toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt0 = v => Number(v).toLocaleString("en-GB");
+const comp = () => D.meta.components[state.comp];
+const landIdx = () => state.land==="All" ? -1 : D.meta.lands.indexOf(state.land);
+const typeIdx = () => state.type==="All" ? -1 : D.meta.types.indexOf(state.type);
+
+function wmean(rows, mi, ni){
+  let s=0,n=0; for(const r of rows){ s+=r[mi]*r[ni]; n+=r[ni]; }
+  return n ? s/n : null;
+}
+let ANNUAL = {}, MONTHLY = {};
+function buildAgg(){
+  ANNUAL = {}; MONTHLY = {};
+  const add = (map,key,r) => { const a = map[key] || (map[key] = {s:0,n:0,exc:0});
+    a.s += r[5]*r[6]; a.n += r[6]; a.exc += r[7]; };
+  for(const r of D.monthly){
+    for(const li of [r[2],-1]) for(const ti of [r[3],-1]){
+      add(ANNUAL, `${r[4]}|${r[0]}|${li}|${ti}`, r);
+      add(MONTHLY, `${r[4]}|${r[0]}|${r[1]}|${li}|${ti}`, r);
+    }
+  }
+}
+function aggOf(map,key){ return map[key] || {s:0,n:0,exc:0}; }
+function annualAgg(year, o={}){
+  const li = o.land!==undefined ? o.land : landIdx();
+  const ti = o.type!==undefined ? o.type : typeIdx();
+  const ci = o.comp!==undefined ? o.comp : state.comp;
+  return aggOf(ANNUAL, `${ci}|${year}|${li}|${ti}`);
+}
+function annualMean(year, o={}){ const a = annualAgg(year,o); return a.n ? a.s/a.n : null; }
+function monthMean(year, month, o={}){
+  const li = o.land!==undefined ? o.land : landIdx();
+  const ti = o.type!==undefined ? o.type : typeIdx();
+  const ci = o.comp!==undefined ? o.comp : state.comp;
+  const a = aggOf(MONTHLY, `${ci}|${year}|${month}|${li}|${ti}`);
+  return a.n ? a.s/a.n : null;
+}
+function stationAnnualFilter(o={}){
+  const ci = o.comp!==undefined ? o.comp : state.comp;
+  return D.station_annual.filter(r => {
+    if(o.year!==undefined && r[1]!==o.year) return false;
+    if(r[2]!==ci) return false;
+    const st = D.stations[r[0]];
+    if(state.land!=="All" && o.land===undefined && st.land!==state.land) return false;
+    if(state.type!=="All" && o.type===undefined && st.type!==state.type) return false;
+    return true;
+  });
+}
+function make(id, cfg){ if(charts[id]) charts[id].destroy(); charts[id]=new Chart(document.getElementById(id), cfg); }
+const baseOpts = (extra={}) => ({responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{labels:{boxWidth:12,font:{size:11}}}, tooltip:{callbacks:{}}},
+  scales:{x:{ticks:{font:{size:11}},grid:{display:false}}, y:{ticks:{font:{size:11}},grid:{color:"#eef1f4"}}},
+  ...extra});
+
+function renderKPIs(){
+  const c = comp(), agg = annualAgg(state.year);
+  const mean = agg.n ? agg.s/agg.n : null, n = agg.n, exc = agg.exc;
+  const sa = stationAnnualFilter({year:state.year});
+  const mean2016 = annualMean(2016);
+  const change = (mean!=null && mean2016) ? 100*(mean-mean2016)/mean2016 : null;
+  const worst = sa.filter(r=>r[4]>=300).sort((a,b)=>b[3]-a[3])[0];
+  const cards = [
+    {v:fmt(mean, c.code==="CO"?2:1), u:c.unit, l:`${c.label} mean, ${state.year}, ${state.land==="All"?"all Laender":state.land}, ${state.type==="All"?"all station types":state.type}`},
+    {v:fmt0(sa.length), u:"stations", l:`reporting ${c.label} in ${state.year} under the current slicers`},
+    {v:fmt0(n), u:"measurements", l:`${c.scope} values behind the ${state.year} mean`},
+    {v:fmt0(exc), u:"station days", l:`above the reference value (${c.threshold_label}) in ${state.year}`},
+    {v:worst?fmt(worst[3],1):"no data", u:c.unit, l:worst?`worst station mean, ${D.stations[worst[0]].name} (${worst[4]} days)`:"no station with 300 reported days"},
+    {v:change==null?"no data":(change>0?"+":"")+fmt(change,0)+"%", u:"since 2016", l:`${c.label} mean change 2016 to ${state.year}`, d:change},
+  ];
+  document.getElementById("kpis").innerHTML = cards.map(k =>
+    `<div class="kpi"><div class="v">${k.v} <span class="u">${k.u}</span></div><div class="l">${k.l}</div>` +
+    (k.d!==undefined&&k.d!==null?`<div class="d ${k.d>0?"up":"dn"}">${k.d>0?"higher":"lower"} than 2016</div>`:"") + `</div>`).join("");
+  document.getElementById("scopeNote").textContent =
+    `Showing ${c.label} (${c.scope}, ${c.unit}), year ${state.year}, Land ${state.land}, station type ${state.type}. ` +
+    `Q2 is always NO2, Q3 always PM10 exceedance, Q9 always spring NO2 and PM10, Q11 always ozone. ` +
+    `Every other panel follows the slicers.`;
+}
+
+function renderTrend(){
+  const years = D.meta.years, c = comp();
+  const sets = D.meta.types.map((t,ti)=>({
+    label:t, borderColor:TYPE_COLORS[t], backgroundColor:TYPE_COLORS[t], tension:.25, pointRadius:3,
+    data:years.map(y=>annualMean(y,{type:ti}))
+  }));
+  if(state.type!=="All"){ sets.forEach((s,i)=>{ s.hidden = D.meta.types[i]!==state.type; }); }
+  make("cTrend",{type:"line",data:{labels:years,datasets:sets},
+    options:baseOpts({scales:{x:{ticks:{font:{size:11}},grid:{display:false}},
+      y:{title:{display:true,text:`${c.label} annual mean (${c.unit})`},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}}})});
+  const a=annualMean(2016), b=annualMean(2025);
+  document.getElementById("sTrend").innerHTML =
+    `<b>${c.label}</b> annual mean, ${state.land==="All"?"all Laender":state.land}: <b>${fmt(a)} ${c.unit} in 2016</b> to ` +
+    `<b>${fmt(b)} ${c.unit} in 2025</b> (${a&&b?fmt(100*(b-a)/a,0):"no data"} percent). ` +
+    `National reference: NO2 fell from 25.0 to 15.2 ug/m3, PM10 from 17.9 to 14.7 ug/m3. Ozone is the exception, it rose with hotter summers.`;
+}
+
+function renderBreaches(){
+  const no2 = D.meta.components.findIndex(x=>x.code==="NO2");
+  const years = D.meta.years;
+  const counts = years.map(y => D.station_annual.filter(r=>{
+    if(r[1]!==y||r[2]!==no2||r[3]<=40) return false;
+    const st=D.stations[r[0]];
+    return (state.land==="All"||st.land===state.land) && (state.type==="All"||st.type===state.type);
+  }).length);
+  make("cBreaches",{type:"bar",data:{labels:years,datasets:[{label:"stations above 40 ug/m3",
+    data:counts,backgroundColor:counts.map(v=>v===0?COLORS.good:COLORS.bad)}]},
+    options:baseOpts({plugins:{legend:{display:false}}})});
+  const total = counts.reduce((a,b)=>a+b,0);
+  document.getElementById("sBreaches").innerHTML =
+    `<b>${fmt0(total)} breaching station years</b> under the current Land and type slicers. ` +
+    `Nationally: 204 in total, 65 in 2016 falling to <b>0 in 2024 and 2025</b>. ` +
+    `Worst ever: Stuttgart Am Neckartor 2016 at 81.9 ug/m3. Every breach nationally was a traffic station.`;
+}
+
+function renderExceedLand(){
+  const pm10 = 0;
+  const rows = D.meta.lands.map((land,li)=>{
+    const a = annualAgg(state.year, {comp:pm10, land:li});
+    return {land, exc:a.exc, n:a.n};
+  }).filter(r=>r.n>0).sort((a,b)=>b.exc-a.exc);
+  make("cExceedLand",{type:"bar",data:{labels:rows.map(r=>r.land),
+    datasets:[{label:"PM10 exceedance station days",data:rows.map(r=>r.exc),
+      backgroundColor:rows.map(r=>r.land===state.land?COLORS.accent:"#93b4e8")}]},
+    options:baseOpts({indexAxis:"y",plugins:{legend:{display:false}}})});
+  const top = rows[0];
+  document.getElementById("sExceedLand").innerHTML =
+    `In ${state.year} the most PM10 exceedance station days were in <b>${top.land} (${fmt0(top.exc)})</b>, ` +
+    `which also reflects how many stations a Land runs. Only two station years in the whole decade pass the EU allowance of 35 days: ` +
+    `Stuttgart Am Neckartor in 2016 (60 days) and 2017 (43 days).`;
+}
+
+function renderTop10(){
+  const c = comp();
+  const rows = stationAnnualFilter({year:state.year}).filter(r=>r[4]>=300)
+    .sort((a,b)=>b[3]-a[3]).slice(0,10);
+  make("cTop10",{type:"bar",data:{labels:rows.map(r=>D.stations[r[0]].name),
+    datasets:[{label:`${c.label} annual mean (${c.unit})`,data:rows.map(r=>r[3]),
+      backgroundColor:rows.map(r=>TYPE_COLORS[D.stations[r[0]].type])}]},
+    options:baseOpts({indexAxis:"y",plugins:{legend:{display:false},
+      tooltip:{callbacks:{afterLabel:(ctx)=>{const r=rows[ctx.dataIndex],st=D.stations[r[0]];
+        return `${st.land}, ${st.type}, ${r[4]} reported days, ${r[5]} days above reference`;}}}}})});
+  document.getElementById("sTop10").innerHTML = rows.length ?
+    `Worst in ${state.year}: <b>${D.stations[rows[0][0]].name} at ${fmt(rows[0][3])} ${c.unit}</b> over ${rows[0][4]} reported days. ` +
+    `Colour shows station type. The 300 day minimum keeps one day stations out of the ranking.` :
+    `No station under the current slicers reported at least 300 days of ${c.label} in ${state.year}.`;
+}
+
+function renderTypeGap(){
+  const years = D.meta.years, c = comp();
+  make("cTypeGap",{type:"bar",data:{labels:years,datasets:D.meta.types.map((t,ti)=>({
+      label:t,backgroundColor:TYPE_COLORS[t],
+      data:years.map(y=>annualMean(y,{type:ti}))}))},
+    options:baseOpts({scales:{x:{ticks:{font:{size:11}},grid:{display:false}},
+      y:{title:{display:true,text:`${c.label} annual mean (${c.unit})`},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}}})});
+  const tr = annualMean(state.year,{type:0}), bg = annualMean(state.year,{type:1});
+  document.getElementById("sTypeGap").innerHTML =
+    `In ${state.year}, traffic stations averaged <b>${fmt(tr)} ${c.unit}</b> against <b>${fmt(bg)} ${c.unit}</b> at background stations, ` +
+    `a roadside premium of <b>${tr!=null&&bg!=null?fmt(tr-bg):"no data"} ${c.unit}</b>. ` +
+    `For PM10 in 2025 nationally that is 17.1 against 13.1 ug/m3.`;
+}
+
+function renderLandRank(){
+  const c = comp();
+  const rows = D.meta.lands.map((land,li)=>({land, mean:annualMean(state.year,{land:li,type:-1})}))
+    .filter(r=>r.mean!=null).sort((a,b)=>b.mean-a.mean);
+  const clean = rows.length ? rows[rows.length-1].mean : 0;
+  make("cLandRank",{type:"bar",data:{labels:rows.map(r=>r.land),datasets:[
+    {label:"cleanest Land level",data:rows.map(()=>clean),backgroundColor:"#dbe7fb"},
+    {label:"gap above cleanest",data:rows.map(r=>r.mean-clean),
+     backgroundColor:rows.map(r=>r.land===state.land?COLORS.accent:"#93b4e8")}]},
+    options:baseOpts({indexAxis:"y",plugins:{legend:{labels:{boxWidth:12,font:{size:11}}}},
+      scales:{x:{stacked:true,ticks:{font:{size:11}},grid:{color:"#eef1f4"}},
+              y:{stacked:true,ticks:{font:{size:11}},grid:{display:false}}}})});
+  document.getElementById("sLandRank").innerHTML = rows.length ?
+    `<b>${rows[0].land}</b> is highest in ${state.year} at <b>${fmt(rows[0].mean)} ${c.unit}</b>, ` +
+    `${fmt(rows[0].mean-clean)} ${c.unit} above the cleanest, <b>${rows[rows.length-1].land} at ${fmt(clean)} ${c.unit}</b>. ` +
+    `For PM10, Berlin was worst in both 2016 (23.0) and 2025 (18.0), and the UBA rural network cleanest in 2025 (9.6).` : "No data.";
+}
+
+function renderMonthly(){
+  const c = comp(), labels = [], vals = [];
+  for(const y of D.meta.years) for(let m=1;m<=12;m++){
+    labels.push(`${y}-${String(m).padStart(2,"0")}`);
+    vals.push(monthMean(y,m));
+  }
+  const ma = vals.map((v,i)=>{ const w=vals.slice(Math.max(0,i-2),i+1).filter(x=>x!=null);
+    return w.length? w.reduce((a,b)=>a+b,0)/w.length : null; });
+  make("cMonthly",{type:"line",data:{labels,datasets:[
+    {label:`${c.label} monthly mean`,data:vals,borderColor:"#b9cdf2",backgroundColor:"rgba(29,78,216,.08)",fill:true,pointRadius:0,tension:.2},
+    {label:"3 month moving average",data:ma,borderColor:COLORS.accent,pointRadius:0,tension:.2,borderWidth:2}]},
+    options:baseOpts({scales:{x:{ticks:{font:{size:10},maxTicksLimit:12},grid:{display:false}},
+      y:{title:{display:true,text:`${c.label} (${c.unit})`},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}}})});
+  const peakI = vals.indexOf(Math.max(...vals.filter(v=>v!=null)));
+  document.getElementById("sMonthly").innerHTML =
+    `Highest monthly mean in the decade under the current slicers: <b>${fmt(vals[peakI])} ${c.unit} in ${labels[peakI]}</b>. ` +
+    `PM10 and NO2 peak in winter inversion months, ozone peaks in summer. The moving average shows the slow downward drift under the seasonal wave.`;
+}
+
+function renderHeatmap(){
+  const c = comp(), months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const grid = D.meta.years.map(y => months.map((_,mi)=>
+    monthMean(y,mi+1)));
+  const flat = grid.flat().filter(v=>v!=null);
+  const lo = Math.min(...flat), hi = Math.max(...flat);
+  const bg = v => { if(v==null) return "#eef1f4";
+    const t = hi>lo ? (v-lo)/(hi-lo) : 0;
+    return `rgb(${Math.round(219-160*t)},${Math.round(234-120*t)},${Math.round(254-60*t)})`; };
+  let html = `<table class="hm"><tr><th class="cn">Year</th>${months.map(m=>`<th>${m}</th>`).join("")}</tr>`;
+  grid.forEach((row,i)=>{ html += `<tr><th class="cn">${D.meta.years[i]}</th>` +
+    row.map(v=>`<td style="background:${bg(v)}">${v==null?"":fmt(v,0)}</td>`).join("") + `</tr>`; });
+  document.getElementById("heatmap").innerHTML = html + "</table>";
+  const winter = [], summer = [];
+  grid.forEach(row=>{ winter.push(row[0],row[1],row[11]); summer.push(row[5],row[6],row[7]); });
+  const avg = a => { const f=a.filter(v=>v!=null); return f.reduce((x,y)=>x+y,0)/f.length; };
+  document.getElementById("sHeat").innerHTML =
+    `${c.label} monthly means in ${c.unit}. Winter months (Dec to Feb) average <b>${fmt(avg(winter))}</b>, ` +
+    `summer months (Jun to Aug) average <b>${fmt(avg(summer))}</b> across the decade under the current slicers.`;
+}
+
+function renderLockdown(){
+  const spring = (ci,ti,y) => {
+    let s=0,n=0;
+    for(const m of [3,4,5]){
+      const a = aggOf(MONTHLY, `${ci}|${y}|${m}|${landIdx()}|${ti}`);
+      s += a.s; n += a.n;
+    }
+    return n ? s/n : null;
+  };
+  const no2 = D.meta.components.findIndex(x=>x.code==="NO2");
+  const labels = ["NO2 traffic","NO2 background","PM10 traffic","PM10 background"];
+  const series = [[no2,0],[no2,1],[0,0],[0,1]];
+  make("cLockdown",{type:"bar",data:{labels,datasets:[2019,2020,2021].map((y,i)=>({
+      label:`spring ${y}`,backgroundColor:[COLORS.muted,COLORS.bad,COLORS.good][i],
+      data:series.map(([ci,ti])=>spring(ci,ti,y))}))},
+    options:baseOpts({scales:{x:{ticks:{font:{size:11}},grid:{display:false}},
+      y:{title:{display:true,text:"spring mean (ug/m3)"},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}}})});
+  document.getElementById("sLockdown").innerHTML =
+    `Nationally, traffic NO2 fell from <b>31.7 ug/m3 in spring 2019 to 26.3 in spring 2020, down 17 percent</b>, ` +
+    `while traffic PM10 fell only from 19.2 to 18.1, down 6 percent. Traffic NO2 tracks road traffic. ` +
+    `PM10 is driven more by heating, dust and weather. The chart follows the Land slicer.`;
+}
+
+function renderWeekend(){
+  const c = comp(), years = D.meta.years;
+  const val = (y,we) => {
+    const rows = D.weekend.filter(r=>r[0]===y && r[1]===state.comp && r[3]===we &&
+      (typeIdx()<0 || r[2]===typeIdx()));
+    return wmean(rows,4,5);
+  };
+  make("cWeekend",{type:"bar",data:{labels:years,datasets:[
+    {label:"weekday",backgroundColor:COLORS.accent,data:years.map(y=>val(y,0))},
+    {label:"weekend",backgroundColor:COLORS.good,data:years.map(y=>val(y,1))}]},
+    options:baseOpts({scales:{x:{ticks:{font:{size:11}},grid:{display:false}},
+      y:{title:{display:true,text:`${c.label} mean (${c.unit})`},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}}})});
+  const wd = val(state.year,0), we = val(state.year,1);
+  document.getElementById("sWeekend").innerHTML =
+    `In ${state.year}, ${c.label} averaged <b>${fmt(wd)} ${c.unit} on weekdays</b> and <b>${fmt(we)} ${c.unit} on weekends</b>` +
+    (wd&&we?`, weekends ${fmt(100*(wd-we)/wd,0)} percent cleaner`:"") +
+    `. At traffic stations nationally, PM10 weekends were about 10 percent cleaner in both 2016 and 2025. Land slicer does not apply here, the weekend grain is national.`;
+}
+
+function renderOzone(){
+  const o3 = D.meta.components.findIndex(x=>x.code==="O3");
+  const summer = si => {
+    const rows = D.monthly_setting.filter(r=>r[0]===state.year && [6,7,8].includes(r[1]) &&
+      r[2]===si && r[3]===o3);
+    return wmean(rows,4,5);
+  };
+  make("cOzone",{type:"bar",data:{labels:D.meta.settings,datasets:[{
+      label:`ozone summer mean ${state.year} (ug/m3)`,
+      data:D.meta.settings.map((_,si)=>summer(si)),
+      backgroundColor:[COLORS.warm,"#93b4e8",COLORS.good]}]},
+    options:baseOpts({plugins:{legend:{display:false}},
+      scales:{x:{ticks:{font:{size:11}},grid:{display:false}},
+      y:{title:{display:true,text:"maximum 8 hour mean (ug/m3)"},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}}})});
+  document.getElementById("sOzone").innerHTML =
+    `Summer ${state.year} ozone by station setting, national. In the hot summer of 2018 rural stations averaged ` +
+    `<b>105.7 ug/m3</b>, suburban 105.5 and urban 101.1, so rural stations peak higher on average, ` +
+    `even though the single highest 8 hour value that summer, 211 ug/m3, was urban.`;
+}
+
+function renderMap(){
+  const c = comp();
+  const rows = stationAnnualFilter({year:state.year});
+  const byType = D.meta.types.map(t=>({
+    label:t, backgroundColor:TYPE_COLORS[t],
+    data:rows.filter(r=>D.stations[r[0]].type===t).map(r=>({
+      x:D.stations[r[0]].lon, y:D.stations[r[0]].lat, v:r[3], name:D.stations[r[0]].name, days:r[4]}))
+  }));
+  make("cMap",{type:"scatter",data:{datasets:byType},
+    options:baseOpts({scales:{
+      x:{title:{display:true,text:"longitude"},ticks:{font:{size:11}},grid:{color:"#eef1f4"}},
+      y:{title:{display:true,text:"latitude"},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}},
+      plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},
+        tooltip:{callbacks:{label:(ctx)=>`${ctx.raw.name}: ${fmt(ctx.raw.v)} ${c.unit}, ${ctx.raw.days} days`}}}})});
+  document.getElementById("sMap").innerHTML =
+    `<b>${fmt0(rows.length)} stations</b> report ${c.label} in ${state.year} under the current slicers, plotted by their real coordinates. ` +
+    `Hover a point for the station name and annual mean. The dense cluster in the west is the Rhine Ruhr area.`;
+}
+
+function renderPercentiles(){
+  const c = comp();
+  const rows = D.percentiles.filter(r=>r[0]===state.year && r[2]===state.comp &&
+    (landIdx()<0 || true)).map(r=>({land:D.meta.lands[r[1]],p50:r[3],p90:r[4],p99:r[5]}))
+    .sort((a,b)=>b.p99-a.p99);
+  make("cPercentiles",{type:"bar",data:{labels:rows.map(r=>r.land),datasets:[
+    {label:"median to 99th percentile",data:rows.map(r=>[r.p50,r.p99]),
+     backgroundColor:rows.map(r=>r.land===state.land?COLORS.accent:"#93b4e8")},
+    {type:"scatter",label:"90th percentile",
+     data:rows.map((r,i)=>({x:r.p90,y:i})),backgroundColor:COLORS.bad,pointRadius:4}]},
+    options:baseOpts({indexAxis:"y",
+      scales:{x:{title:{display:true,text:`${c.label} daily values (${c.unit})`},ticks:{font:{size:11}},grid:{color:"#eef1f4"}},
+              y:{ticks:{font:{size:11}},grid:{display:false}}}})});
+  document.getElementById("sPercentiles").innerHTML = rows.length ?
+    `The bar runs from the median day to the 99th percentile day in ${state.year}, the red dot is the 90th percentile. ` +
+    `Widest tail: <b>${rows[0].land}</b>, median ${fmt(rows[0].p50)} and 99th percentile ${fmt(rows[0].p99)} ${c.unit}. ` +
+    `Annual means hide this tail, and the tail is where exceedance days live.` : "No data.";
+}
+
+function renderWorstDays(){
+  const c = comp();
+  const rows = D.daily_national.filter(r=>Math.floor(r[0]/10000)===state.year && r[1]===state.comp)
+    .sort((a,b)=>b[2]-a[2]).slice(0,10);
+  const dateStr = dk => `${String(dk).slice(6,8)}.${String(dk).slice(4,6)}.${String(dk).slice(0,4)}`;
+  document.getElementById("worstDays").innerHTML =
+    `<table class="days"><tr><th>Date</th><th style="text-align:right">National mean</th>` +
+    `<th style="text-align:right">Stations</th><th style="text-align:right">Above reference</th></tr>` +
+    rows.map(r=>`<tr><td>${dateStr(r[0])}</td><td class="n">${fmt(r[2])} ${c.unit}</td>` +
+      `<td class="n">${fmt0(r[3])}</td><td class="n">${fmt0(r[4])}</td></tr>`).join("") + `</table>`;
+  document.getElementById("sWorstDays").innerHTML =
+    `National daily mean across reporting stations, ${state.year}, ${c.label}. ` +
+    `Worst PM10 day of the decade: <b>25 February 2021, national mean 67.4 ug/m3 with 306 stations above the 50 limit</b>, an inversion episode.`;
+}
+
+function renderTreemap(){
+  const c = comp();
+  const rows = D.meta.lands.map((land,li)=>{
+    const a = annualAgg(state.year, {land:li, type:-1});
+    return {land, exc:a.exc};
+  }).filter(r=>r.exc>0).sort((a,b)=>b.exc-a.exc);
+  const total = rows.reduce((a,r)=>a+r.exc,0);
+  const palette = ["#1d4ed8","#0e7490","#059669","#d97706","#7c3aed","#dc2626","#2563eb","#0891b2","#65a30d","#ca8a04","#9333ea","#e11d48","#0284c7","#16a34a","#ea580c","#4f46e5","#0d9488"];
+  document.getElementById("treemap").innerHTML = rows.map((r,i)=>{
+    const share = total ? 100*r.exc/total : 0;
+    return `<div style="background:${palette[i%palette.length]};flex:${Math.max(share,4)} 1 130px">` +
+      `<span class="t">${r.land}</span><span class="n">${fmt0(r.exc)} station days, ${fmt(share,1)}%</span></div>`;
+  }).join("") || `<p class="note">No exceedance station days for ${c.label} in ${state.year}.</p>`;
+  document.getElementById("sTreemap").innerHTML =
+    `${c.label} station days above the reference value (${c.threshold_label}) in ${state.year}: <b>${fmt0(total)} in total</b>. ` +
+    `Block size follows the share. Big Länder dominate because they run more stations, so read this next to the rate in Q3 and the completeness in Q16.`;
+}
+
+function renderCompleteness(){
+  const c = comp();
+  const rows = D.completeness.filter(r=>r[0]===state.year && r[2]===state.comp)
+    .map(r=>({land:D.meta.lands[r[1]],pct:r[5],stations:r[4]}))
+    .sort((a,b)=>b.pct-a.pct);
+  document.getElementById("completeness").innerHTML = rows.map(r=>
+    `<div class="bar-row"><span>${r.land} (${r.stations} st.)</span>` +
+    `<span class="tr"><span class="fl" style="display:block;width:${Math.min(r.pct,100)}%;background:${r.land===state.land?COLORS.accent:COLORS.accent2}"></span></span>` +
+    `<span class="vl">${fmt(r.pct,1)}%</span></div>`).join("");
+  document.getElementById("sCompleteness").innerHTML = rows.length ?
+    `Reported station days as a share of reporting stations times days in ${state.year}, for ${c.label}. ` +
+    `Best: <b>${rows[0].land} at ${fmt(rows[0].pct,1)} percent</b>. Lowest: <b>${rows[rows.length-1].land} at ${fmt(rows[rows.length-1].pct,1)} percent</b>. ` +
+    `Sparse reporting is why station rankings on this page require 300 reported days.` : "No data.";
+}
+
+function renderCoverage(){
+  const years = D.meta.years;
+  make("cCoverage",{type:"line",data:{labels:years,datasets:D.meta.components.map((c,ci)=>({
+      label:c.label,borderColor:COMP_COLORS[ci],backgroundColor:COMP_COLORS[ci],
+      tension:.25,pointRadius:2,borderWidth:ci===state.comp?3:1.5,
+      data:years.map(y=>{ const r=D.coverage.find(x=>x[0]===y&&x[1]===ci); return r?r[2]:null; })}))},
+    options:baseOpts({scales:{x:{ticks:{font:{size:11}},grid:{display:false}},
+      y:{title:{display:true,text:"stations reporting"},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}}})});
+  document.getElementById("sCoverage").innerHTML =
+    `PM2.5 coverage grew from <b>144 stations in 2016 to 354 in 2025</b> as the network expanded, ` +
+    `while SO2 shrank from 137 to 94. Any long run comparison has to carry this changing station mix in mind.`;
+}
+
+function renderCorr(){
+  const c = comp(), pts = [];
+  for(const y of D.meta.years) for(let m=1;m<=12;m++){
+    const tr = monthMean(y,m,{type:0});
+    const bg = monthMean(y,m,{type:1});
+    if(tr!=null&&bg!=null) pts.push({x:bg,y:tr,label:`${y}-${String(m).padStart(2,"0")}`});
+  }
+  let r = null;
+  if(pts.length>2){
+    const mx=pts.reduce((a,p)=>a+p.x,0)/pts.length, my=pts.reduce((a,p)=>a+p.y,0)/pts.length;
+    const num=pts.reduce((a,p)=>a+(p.x-mx)*(p.y-my),0);
+    const den=Math.sqrt(pts.reduce((a,p)=>a+(p.x-mx)**2,0)*pts.reduce((a,p)=>a+(p.y-my)**2,0));
+    r = den? num/den : null;
+  }
+  make("cCorr",{type:"scatter",data:{datasets:[{label:`monthly ${c.label}, traffic against background`,
+      data:pts,backgroundColor:COLORS.accent}]},
+    options:baseOpts({scales:{
+      x:{title:{display:true,text:`background monthly mean (${c.unit})`},ticks:{font:{size:11}},grid:{color:"#eef1f4"}},
+      y:{title:{display:true,text:`traffic monthly mean (${c.unit})`},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:(ctx)=>`${ctx.raw.label}: background ${fmt(ctx.raw.x)}, traffic ${fmt(ctx.raw.y)}`}}}})});
+  const premium = pts.length? pts.reduce((a,p)=>a+(p.y-p.x),0)/pts.length : null;
+  document.getElementById("sCorr").innerHTML =
+    `<b>${pts.length} months</b>, correlation <b>r = ${r==null?"no data":fmt(r,2)}</b>, average traffic premium ` +
+    `<b>${fmt(premium)} ${c.unit}</b>. For PM10 nationally the correlation is 0.97 over 120 months with a 4.5 ug/m3 premium: ` +
+    `weather moves both series together, traffic adds a fairly constant layer on top.`;
+}
+
+function renderImprovers(){
+  const c = comp();
+  const a16 = {}, a25 = {};
+  stationAnnualFilter({year:2016}).forEach(r=>{ if(r[4]>=300) a16[r[0]]=r[3]; });
+  stationAnnualFilter({year:2025}).forEach(r=>{ if(r[4]>=300) a25[r[0]]=r[3]; });
+  const rows = Object.keys(a16).filter(k=>a25[k]!==undefined)
+    .map(k=>({name:D.stations[k].name, from:a16[k], to:a25[k], change:a25[k]-a16[k]}))
+    .sort((a,b)=>a.change-b.change).slice(0,8);
+  make("cImprovers",{type:"bar",data:{labels:rows.map(r=>r.name),datasets:[{
+      label:`change 2016 to 2025 (${c.unit})`,data:rows.map(r=>r.change),
+      backgroundColor:rows.map(r=>r.change<0?COLORS.good:COLORS.bad)}]},
+    options:baseOpts({indexAxis:"y",plugins:{legend:{display:false},
+      tooltip:{callbacks:{afterLabel:(ctx)=>{const r=rows[ctx.dataIndex];
+        return `2016: ${fmt(r.from)}, 2025: ${fmt(r.to)} ${c.unit}`;}}}}})});
+  document.getElementById("sImprovers").innerHTML = rows.length ?
+    `Biggest fall: <b>${rows[0].name}, ${fmt(rows[0].from)} to ${fmt(rows[0].to)} ${c.unit}</b>. ` +
+    `For PM10 nationally, Stuttgart Am Neckartor improved most, 37.3 to 20.6 ug/m3, and it is the same station that once breached both EU rules.` :
+    `No station under the current slicers has 300 reported days in both 2016 and 2025 for ${c.label}.`;
+}
+
+function renderSlope(){
+  const c = comp(), prev = state.year-1;
+  const rows = D.meta.lands.map((land,li)=>({land,
+      a:annualMean(prev,{land:li,type:-1}), b:annualMean(state.year,{land:li,type:-1})}))
+    .filter(r=>r.a!=null&&r.b!=null);
+  make("cSlope",{type:"line",data:{labels:[String(prev),String(state.year)],
+    datasets:rows.map(r=>({label:r.land,data:[r.a,r.b],
+      borderColor:r.land===state.land?COLORS.accent:"#c3cedd",
+      backgroundColor:r.land===state.land?COLORS.accent:"#c3cedd",
+      borderWidth:r.land===state.land?3:1.2,pointRadius:3,tension:0}))},
+    options:baseOpts({plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:(ctx)=>`${ctx.dataset.label}: ${fmt(ctx.raw)} ${c.unit}`}}},
+      scales:{x:{ticks:{font:{size:11}},grid:{display:false}},
+      y:{title:{display:true,text:`${c.label} annual mean (${c.unit})`},ticks:{font:{size:11}},grid:{color:"#eef1f4"}}}})});
+  if(rows.length){
+    const sorted=[...rows].sort((x,y)=>(y.b-y.a)-(x.b-x.a));
+    document.getElementById("sSlope").innerHTML =
+      `One line per Land, ${prev} to ${state.year}, ${c.label}. Biggest rise: <b>${sorted[0].land} (${fmt(sorted[0].b-sorted[0].a)} ${c.unit})</b>. ` +
+      `Biggest fall: <b>${sorted[sorted.length-1].land} (${fmt(sorted[sorted.length-1].b-sorted[sorted.length-1].a)} ${c.unit})</b>. ` +
+      `Pick a Land in the slicer to highlight its line.`;
+  }
+}
+
+function renderAll(){
+  renderKPIs(); renderTrend(); renderBreaches(); renderExceedLand(); renderTop10();
+  renderTypeGap(); renderLandRank(); renderMonthly(); renderHeatmap(); renderLockdown();
+  renderWeekend(); renderOzone(); renderMap(); renderPercentiles(); renderWorstDays();
+  renderTreemap(); renderCompleteness(); renderCoverage(); renderCorr();
+  renderImprovers(); renderSlope();
+}
+
+function buildControls(){
+  const yb = document.getElementById("yearBtns");
+  yb.innerHTML = D.meta.years.map(y =>
+    `<button class="cbtn${y===state.year?" on":""}" data-year="${y}">${y}</button>`).join("");
+  yb.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    state.year=+b.dataset.year;
+    yb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.year===state.year));
+    renderAll();
+  });
+  const ls = document.getElementById("landSel");
+  ls.innerHTML = `<option>All</option>` + D.meta.lands.map(l=>`<option>${l}</option>`).join("");
+  ls.onchange = ()=>{ state.land = ls.value; renderAll(); };
+  const ts = document.getElementById("typeSel");
+  ts.innerHTML = `<option>All</option>` + D.meta.types.map(t=>`<option>${t}</option>`).join("");
+  ts.onchange = ()=>{ state.type = ts.value; renderAll(); };
+  const cb = document.getElementById("compBtns");
+  cb.innerHTML = D.meta.components.map((c,i)=>
+    `<button class="cbtn${i===state.comp?" on":""}" data-comp="${i}">${c.label}</button>`).join("");
+  cb.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    state.comp=+b.dataset.comp;
+    cb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.comp===state.comp));
+    renderAll();
+  });
+}
+
+fetch("data.json").then(r=>{ if(!r.ok) throw new Error("data.json HTTP "+r.status); return r.json(); })
+  .then(d=>{ D=d; buildAgg(); buildControls(); renderAll(); })
+  .catch(e=>{ const el=document.getElementById("err"); el.style.display="block";
+    el.textContent="Could not load data.json: "+e.message; });
+</script>
+</body>
+</html>

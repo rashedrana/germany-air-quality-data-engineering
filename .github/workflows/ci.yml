@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Syntax check all Python modules (including Airflow DAG and Spark job)
+        run: python -m compileall src airflow spark tests
+      # The warehouse tests assert against the built Stage 2 warehouse,
+      # whose data files are not in the repository, so they skip here and
+      # run locally after the build. The smoke test builds a synthetic
+      # Bronze slice and runs the real SQL transforms over it, so CI still
+      # proves the transform chain on a fresh checkout, without calling
+      # the live UBA API.
+      - name: Run tests (synthetic transform smoke test; warehouse tests skip without data)
+        run: pytest tests/ -q
